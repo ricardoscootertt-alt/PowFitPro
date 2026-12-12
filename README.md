@@ -5,32 +5,32 @@
     <title>Dolphin Trainer - Plataforma Profissional</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Variáveis CSS para Tematização Dinâmica (Amarelo & Preto) */
+        /* Variáveis CSS para Tematização Dinâmica (Amarelo e Preto) */
         :root {
             --bg-color: #09090b; /* Preto Profundo */
             --panel-bg: #141417; /* Grafite Escuro */
             --text-main: #fafafa;
             --text-muted: #a1a1aa;
-            --accent: #eab308; /* Amarelo */
-            --accent-hover: #facc15; /* Amarelo Brilhante */
-            --accent-text: #09090b; /* Texto escuro sobre amarelo */
+            --accent: #eab308; /* Amarelo Ouro / Vibrante */
+            --accent-hover: #ca8a04;
+            --accent-text: #09090b;
             --border-color: #27272a;
-            --input-bg: #1f1f23;
+            --input-bg: #18181b;
             --badge-expired-bg: #ef4444;
-            --badge-active-bg: #10b981;
+            --badge-active-bg: #eab308;
         }
 
-        /* Tema Feminino (Rosa Elegante) */
+        /* Tema Feminino (Dourado/Amarelo Suave com Contraste Preto) */
         body.theme-female {
-            --bg-color: #fdf2f8; /* Pink 50 */
+            --bg-color: #fefce8; /* Amarelo Claríssimo */
             --panel-bg: #ffffff;
-            --text-main: #1f2937;
-            --text-muted: #6b7280;
-            --accent: #ec4899; /* Pink 500 */
-            --accent-hover: #db2777;
-            --accent-text: #ffffff;
-            --border-color: #e5e7eb;
-            --input-bg: #f9fafb;
+            --text-main: #09090b;
+            --text-muted: #52525b;
+            --accent: #eab308; /* Amarelo */
+            --accent-hover: #ca8a04;
+            --accent-text: #09090b;
+            --border-color: #e4e4e7;
+            --input-bg: #fafafa;
         }
 
         body {
@@ -49,7 +49,7 @@
         .btn-primary {
             background-color: var(--accent);
             color: var(--accent-text);
-            transition: background-color 0.2s, transform 0.1s;
+            transition: background-color 0.2s;
         }
         .btn-primary:hover { background-color: var(--accent-hover); }
         .text-accent { color: var(--accent); }
@@ -73,8 +73,8 @@
             .avoid-break { page-break-inside: avoid; }
             table { width: 100%; border-collapse: collapse; margin-bottom: 0.5rem; }
             th, td { border: 1px solid #d1d5db; padding: 5px; text-align: left; }
-            th { background-color: #f3f4f6; -webkit-print-color-adjust: exact; color: #111827; font-weight: bold; }
-            h1, h2, h3 { color: #111827; margin-bottom: 0.25rem; }
+            th { background-color: #facc15; -webkit-print-color-adjust: exact; color: #09090b; font-weight: bold; }
+            h1, h2, h3 { color: #09090b; margin-bottom: 0.25rem; }
             .header-banner { background-color: #09090b; color: #facc15; padding: 10px; text-align: center; -webkit-print-color-adjust: exact; margin-bottom: 15px; border-bottom: 3px solid #eab308; }
             .legal-footer { font-size: 9px; color: #4b5563; margin-top: 15px; border-top: 1px solid #d1d5db; padding-top: 5px; text-align: justify; }
             
@@ -96,8 +96,8 @@
 <body class="min-h-screen">
 
     <div id="login-ui" class="flex items-center justify-center min-h-screen flex-col p-4">
-        <div class="panel p-8 rounded-2xl shadow-2xl max-w-md w-full text-center border border-accent/40">
-            <h1 class="text-5xl font-black italic mb-2 tracking-tighter text-accent">DOLPHIN TRAINER</h1>
+        <div class="panel p-8 rounded-2xl shadow-2xl max-w-md w-full text-center border">
+            <h1 class="text-4xl sm:text-5xl font-black italic mb-2 tracking-tighter text-accent">DOLPHIN TRAINER</h1>
             <p class="text-muted mb-8 text-sm">Plataforma Profissional de Prescrição Manual</p>
             <button id="btn-login" class="btn-primary w-full py-3 rounded-lg font-bold flex items-center justify-center gap-2">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.761H12.545z"/></svg>
@@ -120,10 +120,10 @@
             </div>
             
             <nav id="mobile-menu" class="hidden md:flex flex-1 p-4 flex-col gap-2">
-                <button onclick="switchView('builder')" class="text-left px-4 py-3 rounded-lg hover:bg-yellow-500/10 font-medium transition-colors flex items-center gap-2" id="nav-builder">🏋️ Montar Treino</button>
-                <button onclick="switchView('history')" class="text-left px-4 py-3 rounded-lg hover:bg-yellow-500/10 font-medium transition-colors flex items-center gap-2" id="nav-history">📂 Histórico e Edição</button>
-                <button onclick="switchView('dashboard')" class="text-left px-4 py-3 rounded-lg hover:bg-yellow-500/10 font-medium transition-colors flex items-center gap-2" id="nav-dashboard">🏢 Gestão da Rede</button>
-                <button onclick="switchView('reports')" class="text-left px-4 py-3 rounded-lg hover:bg-yellow-500/10 font-medium transition-colors flex items-center gap-2" id="nav-reports">📊 Produtividade</button>
+                <button onclick="switchView('builder')" class="text-left px-4 py-3 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 font-medium transition-colors flex items-center gap-2" id="nav-builder">🏋️ Montar Treino</button>
+                <button onclick="switchView('history')" class="text-left px-4 py-3 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 font-medium transition-colors flex items-center gap-2" id="nav-history">📂 Histórico e Edição</button>
+                <button onclick="switchView('dashboard')" class="text-left px-4 py-3 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 font-medium transition-colors flex items-center gap-2" id="nav-dashboard">🏢 Gestão da Rede</button>
+                <button onclick="switchView('reports')" class="text-left px-4 py-3 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 font-medium transition-colors flex items-center gap-2" id="nav-reports">📊 Produtividade</button>
                 <div class="mt-auto pt-4 border-t border-color md:block hidden">
                     <button id="btn-logout-desktop" class="text-sm text-red-500 hover:text-red-400 font-bold w-full text-left">🚪 Sair do Sistema</button>
                 </div>
@@ -136,7 +136,7 @@
 
         <main class="flex-1 p-4 md:p-8 overflow-y-auto h-screen relative">
             
-            <div id="system-alert" class="hidden absolute top-4 right-4 bg-yellow-500 text-black px-4 py-2 rounded shadow-lg z-50 font-bold transition-opacity">
+            <div id="system-alert" class="hidden absolute top-4 right-4 bg-yellow-400 text-black px-4 py-2 rounded shadow-lg z-50 font-bold transition-opacity">
                 Mensagem
             </div>
 
@@ -144,10 +144,10 @@
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-color pb-4">
                     <div>
                         <h2 class="text-3xl font-bold mb-1" id="builder-title">Nova Ficha de Treino</h2>
-                        <p class="text-muted text-sm">Dolphin Trainer — Prancheta digital profissional. Você no controle.</p>
+                        <p class="text-muted text-sm">Prancheta digital profissional. Você no controle.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="clearBuilder()" class="px-4 py-2 rounded font-bold border border-color hover:bg-yellow-500/10 text-sm">🧹 Limpar</button>
+                        <button onclick="clearBuilder()" class="px-4 py-2 rounded font-bold border border-color hover:bg-black/10 text-sm">🧹 Limpar</button>
                         <button onclick="saveRoutine(false)" class="bg-zinc-800 hover:bg-zinc-700 text-yellow-400 border border-yellow-500/40 px-4 py-2 rounded font-bold text-sm shadow">💾 Apenas Salvar</button>
                         <button onclick="saveRoutine(true)" class="btn-primary px-6 py-2 rounded font-bold shadow-lg flex items-center gap-2 text-base w-full sm:w-auto justify-center">🖨️ Salvar e Imprimir</button>
                     </div>
@@ -201,7 +201,7 @@
                             <label class="block text-xs font-bold mb-1">Altura (m)</label>
                             <input type="number" step="0.01" id="client-height" class="input-field w-full p-2.5 rounded border" oninput="calculateBMI()">
                         </div>
-                        <div class="flex flex-col justify-center bg-yellow-500/5 rounded p-2 border border-color">
+                        <div class="flex flex-col justify-center bg-black/5 dark:bg-white/5 rounded p-2 border border-color">
                             <span class="text-xs text-muted mb-1">Situação (IMC)</span>
                             <span class="font-bold text-sm" id="bmi-result">--</span>
                         </div>
@@ -225,24 +225,13 @@
                 <div class="panel p-5 rounded-xl border shadow-sm">
                     <h3 class="font-bold mb-3 text-sm tracking-wide uppercase text-accent">3. Estado de Saúde (Múltipla Seleção)</h3>
                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-sm" id="health-status-container">
-                    </div>
+                        </div>
                 </div>
 
                 <div class="panel p-5 rounded-xl border shadow-sm">
                     <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
                         <h3 class="font-bold text-sm tracking-wide uppercase text-accent">4. Montagem da Ficha</h3>
-                        <div class="flex items-center gap-3 flex-wrap">
-                            <div class="flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/40 px-2.5 py-1.5 rounded-lg">
-                                <label for="auto-update-target" class="text-xs font-bold text-accent whitespace-nowrap">Treino alvo:</label>
-                                <select id="auto-update-target" class="input-field p-1.5 rounded border text-xs font-bold">
-                                    <option value="current">Aba Atual</option>
-                                    <option value="ALL">Todas as Abas</option>
-                                </select>
-                                <button type="button" onclick="autoUpdateSelectedWorkout()" class="btn-primary px-3 py-1.5 rounded font-bold text-xs shadow flex items-center gap-1 whitespace-nowrap">
-                                    ⚡ Atualizar Treinos Automaticamente
-                                </button>
-                            </div>
-
+                        <div class="flex items-center gap-3">
                             <label class="text-sm font-bold">Validade:</label>
                             <select id="routine-validity" class="input-field p-2 rounded border text-sm font-bold">
                                 <option value="15">15 dias</option>
@@ -254,15 +243,15 @@
                     </div>
 
                     <div class="flex gap-1 border-b border-color mb-4 overflow-x-auto pb-1" id="tabs-header">
-                    </div>
+                        </div>
                     
                     <div class="mb-4 flex flex-wrap gap-3 items-center">
-                        <button onclick="addTab()" class="text-sm font-bold btn-primary px-3 py-1 rounded shadow">+ Nova Aba</button>
+                        <button onclick="addTab()" class="text-sm font-bold text-black bg-accent px-3 py-1 rounded hover:bg-accent-hover shadow">+ Nova Aba</button>
                         <button onclick="removeCurrentTab()" class="text-sm font-bold text-red-500 hover:text-red-400">🗑️ Remover Aba Atual</button>
                     </div>
 
                     <div id="tabs-content" class="overflow-x-auto pb-4">
-                    </div>
+                        </div>
                     
                     <div class="mt-2 flex flex-wrap gap-3">
                         <button onclick="addExerciseRow()" class="btn-primary px-4 py-2 rounded font-bold text-sm shadow">+ Adicionar Exercício na Tabela</button>
@@ -287,14 +276,14 @@
                         <input type="text" id="filter-history-name" class="input-field flex-1 p-2.5 rounded border text-sm" placeholder="Buscar por nome do aluno..." oninput="renderHistory()">
                         <select id="filter-history-status" class="input-field p-2.5 rounded border text-sm w-full sm:w-48" onchange="renderHistory()">
                             <option value="">Todos os status</option>
-                            <option value="active">🟢 Ativas</option>
+                            <option value="active">🟡 Ativas</option>
                             <option value="expired">🔴 Expiradas</option>
                         </select>
                     </div>
                     
                     <div class="overflow-x-auto bg-[var(--panel-bg)] rounded">
                         <table class="w-full text-sm text-left">
-                            <thead class="border-b border-color bg-yellow-500/10">
+                            <thead class="border-b border-color bg-black/10 dark:bg-white/10">
                                 <tr>
                                     <th class="p-3">Aluno</th>
                                     <th class="p-3">Treinador</th>
@@ -305,7 +294,7 @@
                                 </tr>
                             </thead>
                             <tbody id="history-list" class="divide-y divide-[var(--border-color)]">
-                            </tbody>
+                                </tbody>
                         </table>
                     </div>
                 </div>
@@ -345,7 +334,7 @@
                     <p class="text-muted text-sm">Controle quantitativo de fichas criadas.</p>
                 </div>
                 <div class="panel p-6 rounded-xl border shadow-sm">
-                    <div class="flex flex-wrap gap-4 mb-6 bg-yellow-500/5 p-4 rounded-lg border border-color">
+                    <div class="flex flex-wrap gap-4 mb-6 bg-black/5 dark:bg-white/5 p-4 rounded-lg">
                         <div class="flex-1 min-w-[200px]">
                             <label class="block text-xs font-bold mb-1">Mês de Referência</label>
                             <input type="month" id="report-month" class="input-field w-full p-2.5 rounded border">
@@ -358,7 +347,7 @@
                         </div>
                         <div class="flex items-end gap-2">
                             <button onclick="generateReport()" class="btn-primary px-5 py-2.5 rounded font-bold shadow h-[42px]">Gerar</button>
-                            <button onclick="printReport()" class="bg-zinc-800 hover:bg-zinc-700 text-yellow-400 border border-yellow-500/40 px-5 py-2.5 rounded font-bold shadow h-[42px]">🖨️ Imprimir</button>
+                            <button onclick="printReport()" class="bg-zinc-800 text-yellow-400 border border-yellow-500/40 px-5 py-2.5 rounded font-bold hover:bg-zinc-700 shadow h-[42px]">🖨️ Imprimir</button>
                         </div>
                     </div>
                     <div id="report-results" class="space-y-4">
@@ -371,18 +360,18 @@
     </div>
 
     <div id="modal-unit" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-        <div class="panel p-6 rounded-2xl border border-accent/40 max-w-sm w-full shadow-2xl">
+        <div class="panel p-6 rounded-2xl border max-w-sm w-full shadow-2xl">
             <h3 class="text-xl font-bold mb-4 text-accent">Nova Unidade</h3>
-            <input type="text" id="unit-name" class="input-field w-full p-3 rounded-lg border mb-5" placeholder="Ex: Dolphin Trainer Centro">
+            <input type="text" id="unit-name" class="input-field w-full p-3 rounded-lg border mb-5" placeholder="Ex: Dolphin Fit Centro">
             <div class="flex justify-end gap-3">
-                <button onclick="toggleModal('modal-unit')" class="px-4 py-2 rounded font-bold hover:bg-white/10">Cancelar</button>
+                <button onclick="toggleModal('modal-unit')" class="px-4 py-2 rounded font-bold hover:bg-black/10 dark:hover:bg-white/10">Cancelar</button>
                 <button onclick="saveUnit()" class="btn-primary px-6 py-2 rounded font-bold shadow">Salvar</button>
             </div>
         </div>
     </div>
 
     <div id="modal-member" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-        <div class="panel p-6 rounded-2xl border border-accent/40 max-w-md w-full shadow-2xl">
+        <div class="panel p-6 rounded-2xl border max-w-md w-full shadow-2xl">
             <h3 class="text-xl font-bold mb-4 text-accent">Cadastrar Treinador</h3>
             <div class="space-y-4">
                 <div>
@@ -416,17 +405,17 @@
                 </div>
             </div>
             <div class="flex justify-end gap-3 mt-6">
-                <button onclick="toggleModal('modal-member')" class="px-4 py-2 rounded font-bold hover:bg-white/10">Cancelar</button>
+                <button onclick="toggleModal('modal-member')" class="px-4 py-2 rounded font-bold hover:bg-black/10 dark:hover:bg-white/10">Cancelar</button>
                 <button onclick="saveMember()" class="btn-primary px-6 py-2 rounded font-bold shadow">Salvar</button>
             </div>
         </div>
     </div>
 
     <div id="modal-custom-ex" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-        <div class="panel p-6 rounded-2xl border border-accent/40 max-w-md w-full shadow-2xl flex flex-col max-h-[90vh]">
+        <div class="panel p-6 rounded-2xl border max-w-md w-full shadow-2xl flex flex-col max-h-[90vh]">
             <h3 class="text-xl font-bold mb-4 text-accent">Exercícios Customizados</h3>
             
-            <div class="space-y-3 mb-6 bg-yellow-500/5 p-4 rounded-lg border border-color">
+            <div class="space-y-3 mb-6 bg-black/5 dark:bg-white/5 p-4 rounded-lg">
                 <p class="text-xs font-bold mb-2">Adicionar Novo:</p>
                 <select id="custom-ex-group" class="input-field w-full p-2.5 rounded border text-sm">
                     <option value="PEITO">Peito</option><option value="COSTAS">Costas</option>
@@ -440,10 +429,10 @@
 
             <p class="text-xs font-bold mb-2">Seus Exercícios Salvos:</p>
             <div id="custom-ex-list" class="flex-1 overflow-y-auto space-y-2 min-h-[100px] border border-color rounded-lg p-2">
-            </div>
+                </div>
 
             <div class="flex justify-end gap-3 mt-4">
-                <button onclick="toggleModal('modal-custom-ex')" class="px-6 py-2 rounded border border-color font-bold hover:bg-white/10">Fechar</button>
+                <button onclick="toggleModal('modal-custom-ex')" class="px-6 py-2 rounded border border-color font-bold hover:bg-black/10 dark:hover:bg-white/10">Fechar</button>
             </div>
         </div>
     </div>
@@ -473,7 +462,7 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'powfit-pro-default';
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'dolphin-trainer-default';
 
         // Variáveis Globais de Estado
         let currentUser = null;
@@ -489,7 +478,7 @@
             editingRoutineCreatedAt: null 
         };
 
-        // --- BANCO DE DADOS FIXO (MANTIDO INTACTO) ---
+        // --- BANCO DE DADOS FIXO (INALTERADO) ---
         const EXERCISES_DB = {
             "PEITO": ["Supino Reto", "Supino Inclinado", "Supino Inclinado com Halteres", "Supino Fechado com Halteres", "Crucifixo no Cross", "Cross Over Alto", "Cross Over Baixo", "Crucifixo Reto", "Crucifixo Inclinado com Halteres", "Crucifixo Unilateral no Cross", "Peck Fly", "Pullover", "Flexão de Braço", "Flexão com Pés Elevados", "Flexão Explosiva"],
             "COSTAS": ["Puxada Alta", "Puxada Alta Supinada", "Pulldown", "Remada Aberta", "Remada Baixa", "Remada Curvada", "Remada Curvada Supinada", "Remada Cavalinho (T-Bar)", "Serrote", "Facepull (puxada de cima para baixo)"],
@@ -533,7 +522,7 @@
             "👴 Idoso": "Foco em força, equilíbrio e mobilidade. Intensidade moderada com segurança."
         };
 
-        // NOVA TRADUÇÃO BIOMECÂNICA E DESPORTIVA (ESCONDE AS DOENÇAS)
+        // TRADUÇÃO BIOMECÂNICA E DESPORTIVA
         const TEXTS_HEALTH_TE = {
             "🟢 Saudável": "Matriz prescritiva liberada para execução de alto rendimento. Prioridade na execução biomecânica, tempo sob tensão e falha muscular.",
             "⚪ Sedentário": "Fase de Adaptação Biomecânica. Foco no aprendizado motor, técnica de execução pura e cadência antes da inserção de sobrecarga máxima.",
@@ -559,7 +548,7 @@
         function showAlert(msg, isError = false) {
             const el = document.getElementById('system-alert');
             el.innerText = msg;
-            el.className = `absolute top-4 right-4 px-4 py-2 rounded shadow-lg z-50 font-bold transition-opacity duration-300 ${isError ? 'bg-red-600 text-white' : 'bg-yellow-500 text-black'}`;
+            el.className = `absolute top-4 right-4 px-4 py-2 rounded shadow-lg z-50 font-bold transition-opacity duration-300 ${isError ? 'bg-red-600 text-white' : 'bg-yellow-400 text-black'}`;
             el.classList.remove('hidden');
             setTimeout(() => { el.classList.add('hidden'); }, 3000);
         }
@@ -572,7 +561,7 @@
             logout.classList.toggle('hidden');
         }
 
-        // --- AUTH LOGIC (MANDATORY RULE 3) ---
+        // --- AUTH LOGIC ---
         document.getElementById('btn-login').addEventListener('click', async () => {
             const errEl = document.getElementById('login-error');
             try {
@@ -619,28 +608,24 @@
             if (!currentUser) return;
             clearListeners();
             
-            // Listen Units
             unsubscribes.push(onSnapshot(getPath('units'), snap => {
                 state.units = snap.docs.map(d => ({id: d.id, ...d.data()}));
                 renderUnits();
                 populateUnitSelects();
             }, e => console.error("Error Units:", e)));
 
-            // Listen Members
             unsubscribes.push(onSnapshot(getPath('members'), snap => {
                 state.members = snap.docs.map(d => ({id: d.id, ...d.data()}));
                 renderMembers();
                 updateBuilderMembers();
             }, e => console.error("Error Members:", e)));
 
-            // Listen Custom Exercises
             unsubscribes.push(onSnapshot(getPath('custom_exercises'), snap => {
                 state.customExercises = snap.docs.map(d => ({id: d.id, ...d.data()}));
                 renderCustomExercisesList();
                 if(state.activeTabId) renderTable();
             }, e => console.error("Error Custom Ex:", e)));
 
-            // Listen Routines (History)
             unsubscribes.push(onSnapshot(getPath('routines'), snap => {
                 state.routines = snap.docs.map(d => ({id: d.id, ...d.data()}));
                 state.routines.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -668,18 +653,17 @@
         window.switchView = function(view) {
             ['dashboard', 'builder', 'reports', 'history'].forEach(v => {
                 document.getElementById(`view-${v}`).classList.add('hidden');
-                document.getElementById(`nav-${v}`).classList.remove('text-accent', 'bg-yellow-500/10');
+                document.getElementById(`nav-${v}`).classList.remove('text-accent', 'bg-black/10', 'dark:bg-white/10');
             });
             
             document.getElementById(`view-${view}`).classList.remove('hidden');
-            document.getElementById(`nav-${view}`).classList.add('text-accent', 'bg-yellow-500/10');
+            document.getElementById(`nav-${view}`).classList.add('text-accent', 'bg-black/10', 'dark:bg-white/10');
 
             document.getElementById('mobile-menu').classList.add('hidden');
             document.getElementById('mobile-logout').classList.add('hidden');
 
             if(view === 'builder') {
                 renderTabs();
-                syncAutoUpdateTargetOptions();
                 renderTable();
             } else if (view === 'history') {
                 renderHistory();
@@ -707,7 +691,7 @@
         function renderUnits() {
             const c = document.getElementById('units-list');
             if(state.units.length === 0) c.innerHTML = '<p class="text-sm text-muted">Nenhuma unidade cadastrada.</p>';
-            else c.innerHTML = state.units.map(u => `<div class="p-3 bg-yellow-500/5 rounded-lg flex justify-between items-center border border-transparent hover:border-color">
+            else c.innerHTML = state.units.map(u => `<div class="p-3 bg-black/5 dark:bg-white/5 rounded-lg flex justify-between items-center border border-transparent hover:border-color">
                 <span class="font-bold text-sm">${u.name}</span> 
                 <button onclick="deleteDocItem('units', '${u.id}')" class="text-red-500 hover:bg-red-500 hover:text-white px-2 py-1 rounded text-xs transition-colors">Excluir</button>
             </div>`).join('');
@@ -756,9 +740,9 @@
             if(filtered.length === 0) c.innerHTML = '<p class="text-sm text-muted">Nenhum membro cadastrado.</p>';
             else c.innerHTML = filtered.map(m => {
                 const unitName = state.units.find(u => u.id === m.unitId)?.name || 'Sem unidade';
-                return `<div class="p-3 bg-yellow-500/5 rounded-lg flex justify-between items-center border border-transparent hover:border-color">
+                return `<div class="p-3 bg-black/5 dark:bg-white/5 rounded-lg flex justify-between items-center border border-transparent hover:border-color">
                     <div>
-                        <div class="font-bold text-sm">${m.name} <span class="text-[10px] bg-yellow-500 text-black font-black px-1.5 py-0.5 rounded ml-1">${m.category}</span></div>
+                        <div class="font-bold text-sm">${m.name} <span class="text-[10px] bg-accent text-black font-bold px-1.5 py-0.5 rounded ml-1">${m.category}</span></div>
                         <div class="text-xs text-muted">${unitName} - ${m.uf}</div>
                     </div>
                     <button onclick="deleteDocItem('members', '${m.id}')" class="text-red-500 hover:bg-red-500 hover:text-white px-2 py-1 rounded text-xs transition-colors">Excluir</button>
@@ -798,12 +782,12 @@
             }
 
             let html = `
-                <div class="bg-yellow-500/10 p-4 rounded-lg flex justify-between items-center mb-4 border border-color">
+                <div class="bg-black/5 dark:bg-white/5 p-4 rounded-lg flex justify-between items-center mb-4 border border-color">
                     <span class="font-bold">Total Geral no Período:</span>
                     <span class="text-2xl font-black text-accent">${filteredRoutines.length} fichas</span>
                 </div>
                 <table class="w-full text-left text-sm border border-color">
-                    <thead class="bg-yellow-500/10">
+                    <thead class="bg-black/10 dark:bg-white/10">
                         <tr><th class="p-3">Unidade | Treinador</th><th class="p-3 w-32 text-center">Quantidade</th></tr>
                     </thead>
                     <tbody>
@@ -864,7 +848,6 @@
             calculateBMI();
             toggleTheme();
             renderTabs();
-            syncAutoUpdateTargetOptions();
             renderTable();
         }
 
@@ -894,12 +877,12 @@
                 const imc = w / (h * h);
                 let sit = "";
                 let colorClass = "";
-                if(imc < 18.5) { sit = "Abaixo do peso"; colorClass = "text-yellow-400"; }
-                else if(imc < 25) { sit = "Peso normal"; colorClass = "text-green-400"; }
-                else if(imc < 30) { sit = "Sobrepeso"; colorClass = "text-yellow-400"; }
-                else if(imc < 35) { sit = "Obesidade Grau I"; colorClass = "text-red-400"; }
-                else if(imc < 40) { sit = "Obesidade Grau II"; colorClass = "text-red-500"; }
-                else { sit = "Obesidade Grau III"; colorClass = "text-red-600"; }
+                if(imc < 18.5) { sit = "Abaixo do peso"; colorClass = "text-yellow-500"; }
+                else if(imc < 25) { sit = "Peso normal"; colorClass = "text-green-500"; }
+                else if(imc < 30) { sit = "Sobrepeso"; colorClass = "text-yellow-500"; }
+                else if(imc < 35) { sit = "Obesidade Grau I"; colorClass = "text-red-500"; }
+                else if(imc < 40) { sit = "Obesidade Grau II"; colorClass = "text-red-600"; }
+                else { sit = "Obesidade Grau III"; colorClass = "text-red-700"; }
                 
                 resEl.className = `font-bold text-sm ${colorClass}`;
                 resEl.innerText = `${imc.toFixed(1)} - ${sit}`;
@@ -912,130 +895,11 @@
         function initHealthCheckboxes() {
             const c = document.getElementById('health-status-container');
             c.innerHTML = HEALTH_OPTIONS.map(opt => `
-                <label class="flex items-center gap-2 cursor-pointer p-2 rounded hover:bg-yellow-500/10 border border-transparent transition-colors">
+                <label class="flex items-center gap-2 cursor-pointer p-2 rounded hover:bg-black/5 dark:hover:bg-white/5 border border-transparent transition-colors">
                     <input type="checkbox" value="${opt}" class="health-cb rounded bg-transparent border-color w-4 h-4 text-accent">
                     <span class="truncate select-none">${opt}</span>
                 </label>
             `).join('');
-        }
-
-        function syncAutoUpdateTargetOptions() {
-            const select = document.getElementById('auto-update-target');
-            if (!select) return;
-            const currentVal = select.value;
-            let opts = `<option value="current">Aba Atual (${state.activeTabId || 'A'})</option><option value="ALL">Todas as Abas</option>`;
-            opts += state.workoutTabs.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
-            select.innerHTML = opts;
-            if (currentVal === 'ALL' || state.workoutTabs.some(t => t.id === currentVal)) {
-                select.value = currentVal;
-            } else {
-                select.value = 'current';
-            }
-        }
-
-        // --- ATUALIZAÇÃO AUTOMÁTICA DO TREINO SELECIONADO ---
-        function getAutoPrescriptionByProfile(level, objective, rowIndex) {
-            const presetsByObjective = {
-                "Hipertrofia": {
-                    "Iniciante": { sets: "3", reps: "10-12", tech: "Nenhuma", obs: "Cadência controlada, foco na amplitude" },
-                    "Intermediário": { sets: "4", reps: "8-12", tech: rowIndex === 1 ? "Drop set" : "Nenhuma", obs: "Próximo à falha técnica; descanso 60-90s" },
-                    "Avançado": { sets: "4", reps: "6-10", tech: rowIndex === 1 ? "Rest-pause" : (rowIndex === 2 ? "Drop set" : "Nenhuma"), obs: "Alta intensidade; controlar excêntrica" }
-                },
-                "Emagrecimento": {
-                    "Iniciante": { sets: "3", reps: "12-15", tech: "Nenhuma", obs: "Ritmo constante; descanso curto (45-60s)" },
-                    "Intermediário": { sets: "3", reps: "12-15", tech: rowIndex === 1 ? "Bi-set" : "Nenhuma", obs: "Densidade elevada; descanso 45s" },
-                    "Avançado": { sets: "4", reps: "12-15", tech: rowIndex === 1 ? "Bi-set" : (rowIndex === 2 ? "Rest-pause" : "Nenhuma"), obs: "Alto gasto calórico; transições ágeis" }
-                },
-                "Definição": {
-                    "Iniciante": { sets: "3", reps: "12-15", tech: "Nenhuma", obs: "Pico de contração; descanso 60s" },
-                    "Intermediário": { sets: "4", reps: "10-15", tech: rowIndex === 1 ? "Isometria" : "Nenhuma", obs: "Isometria final de 2s; controle postural" },
-                    "Avançado": { sets: "4", reps: "10-15", tech: rowIndex === 1 ? "Drop set" : (rowIndex === 2 ? "Isometria" : "Nenhuma"), obs: "Foco em qualidade muscular e detalhe" }
-                },
-                "Força": {
-                    "Iniciante": { sets: "3", reps: "6-8", tech: "Nenhuma", obs: "Carga progressiva segura; descanso 2min" },
-                    "Intermediário": { sets: "4", reps: "5-6", tech: "Nenhuma", obs: "Execução firme e explosiva; descanso 2-3min" },
-                    "Avançado": { sets: "5", reps: "3-5", tech: rowIndex === 0 ? "Pirâmide" : "Nenhuma", obs: "Alta sobrecarga; descanso 3min" }
-                },
-                "Resistência": {
-                    "Iniciante": { sets: "3", reps: "15-20", tech: "Nenhuma", obs: "Ritmo contínuo sem pausas longas" },
-                    "Intermediário": { sets: "3", reps: "15-20", tech: rowIndex === 2 ? "Parciais" : "Nenhuma", obs: "Tolerância à fadiga; descanso 45s" },
-                    "Avançado": { sets: "4", reps: "15-25", tech: rowIndex === 1 ? "Rest-pause" : "Nenhuma", obs: "Volume elevado; manter técnica limpa" }
-                },
-                "Condicionamento": {
-                    "Iniciante": { sets: "3", reps: "12-15", tech: "Nenhuma", obs: "Intervalos curtos; respiração ritmada" },
-                    "Intermediário": { sets: "4", reps: "12-15", tech: rowIndex === 1 ? "Bi-set" : "Nenhuma", obs: "Circuito dinâmico; descanso 45s" },
-                    "Avançado": { sets: "4", reps: "12-15", tech: rowIndex === 1 ? "Tri-set" : "Nenhuma", obs: "Alta integração cardiorrespiratória" }
-                },
-                "Reabilitação": {
-                    "Iniciante": { sets: "3", reps: "12-15", tech: "Isometria", obs: "Sem dor; amplitude confortável e controle" },
-                    "Intermediário": { sets: "3", reps: "10-15", tech: "Isometria", obs: "Estabilidade articular e simetria" },
-                    "Avançado": { sets: "3", reps: "10-12", tech: "Nenhuma", obs: "Fortalecimento progressivo com controle" }
-                },
-                "Saúde geral": {
-                    "Iniciante": { sets: "3", reps: "10-15", tech: "Nenhuma", obs: "Técnica correta e constância; descanso 60s" },
-                    "Intermediário": { sets: "3", reps: "10-12", tech: "Nenhuma", obs: "Equilíbrio entre carga e mobilidade" },
-                    "Avançado": { sets: "4", reps: "8-12", tech: "Nenhuma", obs: "Manutenção de força e condicionamento" }
-                }
-            };
-
-            const objMap = presetsByObjective[objective] || presetsByObjective["Hipertrofia"];
-            return objMap[level] || objMap["Iniciante"];
-        }
-
-        window.autoUpdateSelectedWorkout = function() {
-            const target = document.getElementById('auto-update-target').value;
-            let tabsToUpdate = [];
-
-            if (target === 'ALL') {
-                tabsToUpdate = state.workoutTabs;
-            } else if (target === 'current' || !target) {
-                const cur = state.workoutTabs.find(t => t.id === state.activeTabId);
-                if (cur) tabsToUpdate = [cur];
-            } else {
-                const chosen = state.workoutTabs.find(t => t.id === target);
-                if (chosen) {
-                    state.activeTabId = chosen.id;
-                    tabsToUpdate = [chosen];
-                }
-            }
-
-            if (tabsToUpdate.length === 0) {
-                return showAlert("Nenhum treino selecionado para atualizar.", true);
-            }
-
-            const totalRows = tabsToUpdate.reduce((acc, t) => acc + (t.rows ? t.rows.length : 0), 0);
-            if (totalRows === 0) {
-                return showAlert("O treino selecionado não possui exercícios na tabela.", true);
-            }
-
-            const level = document.getElementById('client-level').value;
-            const objective = document.getElementById('client-obj').value;
-
-            tabsToUpdate.forEach(tab => {
-                tab.rows.forEach((row, idx) => {
-                    const isCardio = row.group === "CARDIO";
-                    if (isCardio) {
-                        row.sets = row.sets || "1";
-                        row.reps = row.reps || "1";
-                        row.tech = "Nenhuma";
-                        row.obs = row.obs || (objective === "Emagrecimento" ? "Ritmo moderado constante" : "Ritmo controlado");
-                        return;
-                    }
-
-                    const spec = getAutoPrescriptionByProfile(level, objective, idx);
-                    row.sets = spec.sets;
-                    row.reps = spec.reps;
-                    row.tech = spec.tech;
-                    row.obs = spec.obs;
-                });
-            });
-
-            renderTabs();
-            syncAutoUpdateTargetOptions();
-            renderTable();
-
-            const label = target === 'ALL' ? 'Todos os treinos' : tabsToUpdate[0].name;
-            showAlert(`${label} atualizado automaticamente (${objective} / ${level})!`);
         }
 
         window.addTab = function() {
@@ -1044,7 +908,6 @@
             state.workoutTabs.push(newTab);
             state.activeTabId = newTab.id;
             renderTabs();
-            syncAutoUpdateTargetOptions();
             renderTable();
         }
 
@@ -1057,21 +920,19 @@
             });
             state.activeTabId = state.workoutTabs[0].id;
             renderTabs();
-            syncAutoUpdateTargetOptions();
             renderTable();
         }
 
         window.switchTab = function(id) {
             state.activeTabId = id;
             renderTabs();
-            syncAutoUpdateTargetOptions();
             renderTable();
         }
 
         function renderTabs() {
             const c = document.getElementById('tabs-header');
             c.innerHTML = state.workoutTabs.map(t => `
-                <button onclick="switchTab('${t.id}')" class="px-5 py-2.5 rounded-t-lg font-bold border-b-4 whitespace-nowrap transition-colors text-sm ${t.id === state.activeTabId ? 'border-accent text-accent bg-yellow-500/10 shadow-inner' : 'border-transparent text-muted hover:bg-yellow-500/5'}">
+                <button onclick="switchTab('${t.id}')" class="px-5 py-2.5 rounded-t-lg font-bold border-b-4 whitespace-nowrap transition-colors text-sm ${t.id === state.activeTabId ? 'border-accent text-accent bg-black/5 dark:bg-white/5 shadow-inner' : 'border-transparent text-muted hover:bg-black/5 dark:hover:bg-white/5'}">
                     ${t.name}
                 </button>
             `).join('');
@@ -1109,7 +970,7 @@
             const tab = state.workoutTabs.find(t => t.id === state.activeTabId);
             const c = document.getElementById('tabs-content');
             
-            if(!tab || tab.rows.length === 0) {
+            if(tab.rows.length === 0) {
                 c.innerHTML = `<div class="text-center p-12 text-muted border-dashed border-2 border-color rounded-xl flex flex-col items-center justify-center">
                     <span class="text-3xl mb-2">📋</span>
                     <p>Nenhum exercício neste treino. Adicione abaixo.</p>
@@ -1119,7 +980,7 @@
 
             let html = `
                 <table class="w-full text-sm min-w-[900px] border border-color rounded-lg overflow-hidden block sm:table">
-                    <thead class="text-left bg-yellow-500/10 border-b border-color">
+                    <thead class="text-left bg-black/10 dark:bg-white/10 border-b border-color">
                         <tr>
                             <th class="p-3 w-40 text-main">Grupo Muscular</th>
                             <th class="p-3 text-main">Exercício</th>
@@ -1142,7 +1003,7 @@
                 }
 
                 html += `
-                    <tr class="border-b border-color hover:bg-yellow-500/5 transition-colors">
+                    <tr class="border-b border-color hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
                         <td class="p-2"><select class="input-field w-full p-2 rounded text-xs" onchange="updateRow(${i}, 'group', this.value)">${groupOpts}</select></td>
                         <td class="p-2"><select class="input-field w-full p-2 rounded text-xs font-bold" onchange="updateRow(${i}, 'exercise', this.value)">${exOpts}</select></td>
                         <td class="p-2"><input type="text" placeholder="Ex: 4" class="input-field w-full p-2 rounded text-xs text-center font-bold" value="${row.sets}" onchange="updateRow(${i}, 'sets', this.value)"></td>
@@ -1181,7 +1042,7 @@
                 return;
             }
             c.innerHTML = state.customExercises.map(ex => `
-                <div class="flex justify-between items-center p-2 bg-yellow-500/5 rounded">
+                <div class="flex justify-between items-center p-2 bg-black/5 dark:bg-white/5 rounded">
                     <div class="text-xs">
                         <span class="font-bold text-accent">[${ex.group}]</span> ${ex.name}
                     </div>
@@ -1293,13 +1154,13 @@
                         <td class="p-3 text-xs" style="color: var(--text-muted);">${dateStr}</td>
                         <td class="p-3 text-xs" style="color: var(--text-muted);">${r.validityDays} dias</td>
                         <td class="p-3">
-                            <span class="px-2 py-1 rounded text-xs font-bold text-white shadow-sm ${isExpired ? 'bg-red-500' : 'bg-green-500'}">
-                                ${isExpired ? '🔴 Expirada' : '🟢 Ativa'}
+                            <span class="px-2 py-1 rounded text-xs font-bold shadow-sm ${isExpired ? 'bg-red-500 text-white' : 'bg-yellow-400 text-black'}">
+                                ${isExpired ? '🔴 Expirada' : '🟡 Ativa'}
                             </span>
                         </td>
                         <td class="p-3 text-right space-x-1 whitespace-nowrap">
-                            <button onclick="copyRoutine('${r.id}')" class="text-yellow-400 hover:text-yellow-300 font-bold text-sm bg-yellow-500/10 px-2 py-1 rounded transition-colors" title="Duplicar / Copiar Ficha">📄 Copiar</button>
-                            <button onclick="editRoutine('${r.id}')" class="text-blue-400 hover:text-blue-300 font-bold text-sm bg-blue-500/10 px-2 py-1 rounded transition-colors" title="Editar Ficha Original">✏️ Editar</button>
+                            <button onclick="copyRoutine('${r.id}')" class="text-yellow-400 hover:text-yellow-300 font-bold text-sm bg-yellow-400/10 px-2 py-1 rounded transition-colors" title="Duplicar / Copiar Ficha">📄 Copiar</button>
+                            <button onclick="editRoutine('${r.id}')" class="text-yellow-400 hover:text-yellow-300 font-bold text-sm bg-yellow-400/10 px-2 py-1 rounded transition-colors" title="Editar Ficha Original">✏️ Editar</button>
                             <button onclick="printRoutineFromHistory('${r.id}')" class="text-zinc-300 hover:text-white font-bold text-sm bg-zinc-700/50 px-2 py-1 rounded transition-colors" title="Imprimir Diretamente">🖨️</button>
                             <button onclick="deleteDocItem('routines', '${r.id}')" class="text-red-500 hover:text-red-400 font-bold text-sm bg-red-500/10 px-2 py-1 rounded transition-colors" title="Excluir Ficha">🗑️</button>
                         </td>
@@ -1377,7 +1238,7 @@
             window.print();
         }
 
-        // --- SISTEMA DE GERAÇÃO DO PDF (BLINDAGEM JURÍDICA APLICADA) ---
+        // --- SISTEMA DE GERAÇÃO DO PDF ---
         function generatePrintView(data, member, unit, creationDateISO) {
             const printUi = document.getElementById('print-ui');
             
