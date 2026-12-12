@@ -476,126 +476,43 @@
     <!-- SCRIPT DA APLICAÇÃO -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithCustomToken, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signInWithCustomToken, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Firebase Config Setup
-        let firebaseConfig;
+        // Your web app's Firebase configuration
+        const defaultFirebaseConfig = {
+            apiKey: "AIzaSyD-iuERHA_x1f69smJXh7b8wTLO1zTadIU",
+            authDomain: "powfitpro-d8577.firebaseapp.com",
+            projectId: "powfitpro-d8577",
+            storageBucket: "powfitpro-d8577.firebasestorage.app",
+            messagingSenderId: "651381183985",
+            appId: "1:651381183985:web:9a425692372a9d67d9e050"
+        };
+
+        let firebaseConfig = defaultFirebaseConfig;
         try {
-            firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
-                apiKey: "AIzaSyD-iuERHA_x1f69smJXh7b8wTLO1zTadIU",
-                authDomain: "powfitpro-d8577.firebaseapp.com",
-                projectId: "powfitpro-d8577",
-                storageBucket: "powfitpro-d8577.firebasestorage.app",
-                messagingSenderId: "651381183985",
-                appId: "1:651381183985:web:9a425692372a9d67d9e050"
-            };
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                const parsed = JSON.parse(__firebase_config);
+                if (parsed && parsed.apiKey) {
+                    firebaseConfig = parsed;
+                }
+            }
         } catch(e) {
-            console.error("Erro na Configuração do Firebase:", e);
+            console.warn("Usando configuração padrão do Firebase.");
         }
 
+        // Initialize Firebase
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'powfit-pro-default';
+// ... existing code ... -->
+        // --- AUTH LOGIC ---
+        // Verifica se houve retorno de login via redirect
+        getRedirectResult(auth).catch((error) => {
+            console.warn("Aviso no redirect:", error.code);
+        });
 
-        // Variáveis Globais de Estado
-        let currentUser = null;
-        let unsubscribes = [];
-        let state = {
-            units: [],
-            members: [],
-            customExercises: [],
-            routines: [],
-            workoutTabs: [{ id: 'A', name: 'Treino A', rows: [] }],
-            activeTabId: 'A',
-            editingRoutineId: null, 
-            editingRoutineCreatedAt: null 
-        };
-
-        // --- BANCO DE DADOS FIXO ---
-        const EXERCISES_DB = {
-            "PEITO": ["Supino Reto", "Supino Inclinado", "Supino Inclinado com Halteres", "Supino Fechado com Halteres", "Cross Over", "Cross Over Alto", "Cross Over Baixo", "Crucifixo Reto", "Crucifixo Inclinado com Halteres", "Crucifixo na Máquina", "Peck Fly", "Peck Fly Unilateral", "Pullover", "Flexão de Braço", "Flexão com Pés Elevados", "Flexão Explosiva"],
-            "COSTAS": ["Puxada Alta", "Puxada de Frente Supinada", "Pulldown", "Remada Aberta", "Remada Baixa", "Remada Curvada", "Remada Curvada Supinada", "Remada Cavalinho (T-Bar)", "Serrote", "Facepull (puxada de cima para baixo)"],
-            "PERNAS": ["Agachamento Livre", "Agachamento Taça", "Agachamento no Smith", "Agachamento com passada lateral", "Squat", "Hack Machine", "Leg 45°", "Leg 90°", "Agachamento Sumô", "Agachamento Sissy (Livre)", "Afundo", "Recuo", "Avanço", "Passada", "Búlgaro", "Step-up", "Levantamento Terra", "Levantamento Terra Romeno", "Terra Sumô", "Stiff", "Bom Dia", "Mesa Flexora", "Cadeira Flexora", "Elevação Pélvica no Banco", "Elevação Pélvica no Chão", "Elevação Pélvica Unilateral no Chão", "Extensão de Quadril (Glúteo Máximo)", "Extensão Cruzada (Glúteo Médio)", "Coice", "Cachorrinho", "Cadeira Extensora", "Adução", "Abdução", "Abdução Inclinada", "Flexão Nórdica", "Flexão Nórdica Invertida", "Panturrilha Livre", "Panturrilha no Leg Press", "Panturrilha Banco", "Panturrilha Squat", "Panturrilha Unilateral"],
-            "BRAÇOS (BÍCEPS)": ["Rosca Direta", "Rosca Alternada", "Rosca 21", "Rosca Scott Barra W", "Rosca Scott Unilateral", "Rosca Scott com Halteres", "Rosca Martelo", "Rosca Cross", "Rosca Inversa", "Rosca 45°"],
-            "BRAÇOS (TRÍCEPS)": ["Triceps Pulley Unilateral", "Tríceps Pulley Barra", "Tríceps Pulley Corda", "Tríceps Pulley Pegada Inversa", "Tríceps Francês na Corda", "Tríceps Francês com Halter", "Tríceps Francês Unilateral", "Tríceps Cruzado Polia Dupla", "Tríceps Coice Unilateral", "Tríceps Arremesso", "Tríceps Testa", "Mergulho no Banco"],
-            "OMBROS": ["Elevação Frontal", "Elevação Frontal no Cross", "Elevação Lateral", "Elevação Lateral Unilateral Cross", "Elevação Lateral Sentado", "Desenvolvimento com Halteres", "Desenvolvimento com Barra", "Arnold Press", "Elevação Borboleta", "Crucifixo Inverso Sentado com Halteres", "Crucifixo Inverso na Polia", "Crucifixo Inverso Unilateral na Polia", "Facepull (puxada reta)", "Remada Alta", "Encolhimento (Trapézio)"],
-            "ABDÔMEN": ["Infra com Elevação de Perna", "Abdominal Supra", "Abdominal Remador", "Abdominal Bicicleta", "Abdominal Twister com Peso", "Prancha", "Prancha Lateral", "Trituração de Cabos em Pé", "Isometria na parede"],
-            "CARDIO": ["Bicicleta 10 Minutos", "Bicicleta 15 Minutos", "Bicicleta 20 Minutos", "Esteira 10 Minutos", "Esteira 15 Minutos", "Esteira 20 Minutos", "Pular Corda"]
-        };
-
-        const TECHNIQUES = ["Nenhuma", "Drop set", "Bi-set", "Tri-set", "Série gigante", "Rest-pause", "FST-7", "Pré-exaustão", "Pós-exaustão", "Negativa", "Isometria", "Parciais", "Pirâmide"];
-        const HEALTH_OPTIONS = ["🟢 Saudável", "⚪ Sedentário", "🟡 Sobrepeso", "🔴 Obesidade", "⚖️ Baixo peso", "🍬 Diabetes", "❤️ Hipertensão", "🔵 Hipotensão", "💔 Problemas cardíacos", "🦴 Problemas articulares", "🫁 Problemas respiratórios", "⚠️ Lesões", "🤰 Gestante", "🤱 Lactante", "👴 Idoso"];
-
-        const TEXTS_OBJ = {
-            "Emagrecimento": "Foco em déficit calórico com treinos mistos de força (manter massa magra) e aeróbicos (maior gasto).",
-            "Hipertrofia": "Prioridade na progressão de carga e volume adequado. Essencial superávit calórico e descanso.",
-            "Definição": "Manutenção de massa muscular enquanto reduz o percentual de gordura. Atenção estrita à dieta.",
-            "Condicionamento": "Treinos com menor tempo de intervalo, circuitos e alta integração cardiopulmonar.",
-            "Resistência": "Séries mais longas, cadência controlada e aprimoramento da capacidade muscular.",
-            "Força": "Cargas altas, baixas repetições e intervalos de descanso maiores.",
-            "Reabilitação": "Treino focado em fortalecimento específico, mobilidade e controle motor. Respeitar limites.",
-            "Saúde geral": "Equilíbrio entre força, cardio e flexibilidade. O principal objetivo é a constância e bem-estar."
-        };
-
-        const TEXTS_HEALTH_PEF = {
-            "🟢 Saudável": "Manter treinos regulares 3–5x por semana, combinando musculação e cardio. Foco em evolução e constância.",
-            "⚪ Sedentário": "Iniciar com treinos leves 2–3x por semana. Priorizar adaptação, técnica e evitar excesso de carga.",
-            "🟡 Sobrepeso": "Treinar 3–5x por semana com foco em gasto calórico. Combinar musculação e cardio moderado.",
-            "🔴 Obesidade": "Iniciar com exercícios de baixo impacto. Evolução gradual, priorizando saúde e segurança.",
-            "⚖️ Baixo peso": "Foco em musculação para ganho de massa. Treinos moderados com alimentação adequada.",
-            "🍬 Diabetes": "Treinos regulares moderados. Monitorar glicemia e evitar treinos em jejum.",
-            "❤️ Hipertensão": "Treinos moderados, evitar prender a respiração. Priorizar controle da intensidade.",
-            "🔵 Hipotensão": "Evitar mudanças bruscas. Manter hidratação e intensidade leve a moderada.",
-            "💔 Problemas cardíacos": "Treinos leves com liberação médica. Monitorar frequência cardíaca.",
-            "🦴 Problemas articulares": "Evitar impacto. Priorizar exercícios controlados e máquinas.",
-            "🫁 Problemas respiratórios": "Treinos leves a moderados com progressão gradual. Atenção à respiração.",
-            "⚠️ Lesões": "Adaptar exercícios. Evitar dor e focar na recuperação.",
-            "🤰 Gestante": "Treinos leves a moderados, sem impacto ou risco. Foco em mobilidade e bem-estar.",
-            "🤱 Lactante": "Treinar normalmente com atenção à hidratação e energia.",
-            "👴 Idoso": "Foco em força, equilíbrio e mobilidade. Intensidade moderada com segurança."
-        };
-
-        const TEXTS_HEALTH_TE = {
-            "🟢 Saudável": "Manter treinos regulares de 3–5x por semana, combinando musculação e atividades cardiovasculares. A constância, descanso adequado e boa alimentação contribuem para melhores resultados.",
-            "⚪ Sedentário": "O início deve ser gradual, com treinos leves e foco na adaptação do corpo. A prioridade é desenvolver constância, aprender a execução correta e evitar excesso de carga.",
-            "🟡 Sobrepeso": "A prática regular de musculação associada ao cardio pode contribuir para melhora do condicionamento físico e composição corporal. A progressão deve respeitar a individualidade e o nível de adaptação.",
-            "🔴 Obesidade": "É recomendado iniciar com exercícios de menor impacto e progressão gradual. A segurança, mobilidade e constância são prioridades durante o processo.",
-            "⚖️ Baixo peso": "A musculação pode auxiliar no ganho de massa muscular quando associada a alimentação adequada e descanso. O treino deve priorizar evolução progressiva e recuperação muscular.",
-            "🍬 Diabetes": "Pessoas com diabetes devem manter acompanhamento médico regular antes e durante a prática de exercícios. A musculação pode auxiliar na rotina de atividade física quando liberada por profissional de saúde. Em casos de tontura, mal-estar ou alteração de glicemia, o treino deve ser interrompido e o aluno deve procurar orientação médica.",
-            "❤️ Hipertensão": "Pessoas com hipertensão devem manter acompanhamento médico regular e respeitar as orientações profissionais. Durante o treino, é importante evitar prender a respiração e controlar a intensidade dos exercícios.",
-            "🔵 Hipotensão": "Pessoas com hipotensão devem evitar mudanças bruscas de posição durante o treino. Manter boa hidratação e respeitar a intensidade adequada ajuda a reduzir episódios de mal-estar.",
-            "💔 Problemas cardíacos": "A prática de exercícios deve ocorrer apenas com liberação e acompanhamento médico. O treino deve respeitar limites individuais, com controle de intensidade e atenção aos sinais do corpo.",
-            "🦴 Problemas articulares": "Exercícios com menor impacto e maior controle de movimento costumam ser mais indicados. O acompanhamento profissional e a adaptação dos exercícios ajudam na segurança durante o treino.",
-            "🫁 Problemas respiratórios": "A progressão do treino deve ser gradual e respeitar a capacidade respiratória individual. Em caso de falta de ar excessiva ou desconforto, o exercício deve ser interrompido.",
-            "⚠️ Lesões": "A adaptação dos exercícios deve respeitar a limitação existente e evitar dor durante a execução. Em situações de lesão, é importante seguir orientação profissional adequada antes da prática.",
-            "🤰 Gestante": "A prática de exercícios deve ocorrer com liberação médica e acompanhamento adequado. O foco deve ser segurança, mobilidade e bem-estar, evitando impacto excessivo e situações de risco.",
-            "🤱 Lactante": "A atividade física pode ser mantida normalmente, respeitando a recuperação individual e mantendo boa hidratação e alimentação adequada.",
-            "👴 Idoso": "A musculação pode contribuir para força, equilíbrio, mobilidade e autonomia. O treino deve respeitar limitações individuais, com intensidade moderada e foco na segurança."
-        };
-
-        const LEGAL_PEF = "⚠️ OBSERVAÇÃO LEGAL – PROFISSIONAL DE EDUCAÇÃO FÍSICA<br>Conforme a Lei nº 9.696/1998, Art. 1º, o exercício das atividades de Educação Física e a designação de Profissional de Educação Física são prerrogativas dos profissionais regularmente registrados no CREF. O Art. 3º da mesma lei estabelece que compete ao profissional de Educação Física coordenar, planejar, programar, supervisionar, organizar, avaliar e executar treinamentos especializados nas áreas de atividades físicas e do desporto.";
-        const LEGAL_TE = "⚠️ OBSERVAÇÃO LEGAL – TREINADOR ESPORTIVO<br>Conforme a Lei nº 14.597/2023 (Lei Geral do Esporte), Art. 75, a profissão de treinador esportivo é reconhecida e regulada no Brasil, com atuação de caráter técnico e esportivo voltada à preparação, supervisão, orientação e acompanhamento de treinos físicos e esportivos. A atuação possui finalidade orientativa e não substitui avaliação médica, diagnóstico clínico, prescrição medicamentosa ou acompanhamento de profissionais da saúde. Em casos de doenças, lesões, gestação, limitações físicas, uso de medicações ou qualquer condição específica de saúde, recomenda-se avaliação prévia por profissional habilitado antes do início ou continuidade da prática de exercícios. O treinamento proposto respeita os limites individuais, priorizando segurança, execução correta e evolução progressiva, dentro da atuação técnica e esportiva permitida por lei. As recomendações desta ficha possuem caráter informativo e orientativo, voltadas ao treinamento esportivo e prática de musculação.";
-
-        // --- SISTEMA DE ALERTA ---
-        function showAlert(msg, isError = false) {
-            const el = document.getElementById('system-alert');
-            el.innerText = msg;
-            el.className = `absolute top-4 right-4 px-4 py-2 rounded shadow-lg z-50 font-bold transition-opacity duration-300 ${isError ? 'bg-red-500 text-white' : 'bg-green-500 text-white'}`;
-            el.classList.remove('hidden');
-            setTimeout(() => { el.classList.add('hidden'); }, 3000);
-        }
-
-        // Menu Mobile Toggle
-        window.toggleMobileMenu = function() {
-            const menu = document.getElementById('mobile-menu');
-            const logout = document.getElementById('mobile-logout');
-            menu.classList.toggle('hidden');
-            logout.classList.toggle('hidden');
-        }
-
-        // --- AUTH LOGIC (MANDATORY RULE 3) ---
         async function performFallbackAuth() {
             const errEl = document.getElementById('login-error');
             try {
@@ -606,8 +523,7 @@
                 }
             } catch (fallbackErr) {
                 console.error("Erro no fallback de autenticação:", fallbackErr);
-                // Modo local de emergência caso o domínio não esteja autorizado no Firebase Console
-                errEl.innerText = "Domínio não autorizado no Firebase Auth. Entrando em modo de demonstração local...";
+                errEl.innerText = "Domínio não autorizado no Firebase Auth. Entrando em modo local...";
                 errEl.classList.remove('hidden');
                 currentUser = { uid: 'local-demo-user', email: 'treinador@dolphintrainer.local', isLocalFallback: true };
                 document.getElementById('login-ui').classList.add('hidden');
@@ -626,18 +542,25 @@
             errEl.classList.add('hidden');
             
             try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    const provider = new GoogleAuthProvider();
-                    provider.setCustomParameters({ prompt: 'select_account' });
-                    await signInWithPopup(auth, provider);
-                }
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                await signInWithPopup(auth, provider);
             } catch (error) {
-                console.warn("Popup Google bloqueado ou domínio não autorizado:", error.code, error.message);
-                errEl.innerText = "Popup bloqueado pelo navegador/preview. Conectando automaticamente...";
-                errEl.classList.remove('hidden');
-                await performFallbackAuth();
+                console.warn("Erro no login Google:", error.code, error.message);
+                if (error.code === 'auth/popup-blocked') {
+                    // Tenta via redirecionamento se o popup for bloqueado
+                    try {
+                        const provider = new GoogleAuthProvider();
+                        await signInWithRedirect(auth, provider);
+                        return;
+                    } catch (redirectErr) {
+                        await performFallbackAuth();
+                    }
+                } else {
+                    errEl.innerText = "Não foi possível abrir o Google neste ambiente (" + error.code + "). Conectando em modo de acesso...";
+                    errEl.classList.remove('hidden');
+                    await performFallbackAuth();
+                }
             } finally {
                 btn.disabled = false;
             }
