@@ -2,33 +2,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PowFit Pro - Plataforma Profissional</title>
+    <title>Dolphin Trainer - Plataforma Profissional</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Variáveis CSS para Tematização Dinâmica */
+        /* Variáveis CSS para Tematização Dinâmica (Preto e Amarelo) */
         :root {
-            --bg-color: #111827; /* Dark Gray */
-            --panel-bg: #1f2937;
-            --text-main: #f9fafb;
-            --text-muted: #9ca3af;
-            --accent: #3b82f6; /* Blue */
-            --accent-hover: #2563eb;
-            --border-color: #374151;
-            --input-bg: #374151;
+            --bg-color: #09090b; /* Zinc 950 - Preto Profundo */
+            --panel-bg: #18181b; /* Zinc 900 */
+            --text-main: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #eab308; /* Yellow 500 - Amarelo Vibrante */
+            --accent-hover: #ca8a04; /* Yellow 600 */
+            --accent-text: #09090b; /* Texto escuro para contraste no botão amarelo */
+            --border-color: #27272a;
+            --input-bg: #27272a;
             --badge-expired-bg: #ef4444;
             --badge-active-bg: #10b981;
         }
 
-        /* Tema Feminino (Rosa Elegante) */
+        /* Tema Feminino (Mantendo identidade Amarelo/Preto com toque suave) */
         body.theme-female {
-            --bg-color: #fdf2f8; /* Pink 50 */
-            --panel-bg: #ffffff;
-            --text-main: #1f2937;
-            --text-muted: #6b7280;
-            --accent: #ec4899; /* Pink 500 */
-            --accent-hover: #db2777;
-            --border-color: #e5e7eb;
-            --input-bg: #f9fafb;
+            --bg-color: #18181b;
+            --panel-bg: #27272a;
+            --text-main: #fefce8;
+            --text-muted: #d4d4d8;
+            --accent: #facc15; /* Yellow 400 */
+            --accent-hover: #eab308;
+            --accent-text: #09090b;
+            --border-color: #3f3f46;
+            --input-bg: #3f3f46;
         }
 
         body {
@@ -44,9 +46,10 @@
             color: var(--text-main); 
             border-color: var(--border-color); 
         }
-        .btn-primary { background-color: var(--accent); color: white; transition: background-color 0.2s; }
+        .btn-primary { background-color: var(--accent); color: var(--accent-text); transition: background-color 0.2s; font-weight: 800; }
         .btn-primary:hover { background-color: var(--accent-hover); }
         .text-accent { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); color: var(--accent-text); }
         .border-accent { border-color: var(--accent); }
 
         /* Correção Forçada para Tabela do Histórico */
@@ -69,7 +72,7 @@
             th, td { border: 1px solid #d1d5db; padding: 5px; text-align: left; }
             th { background-color: #f3f4f6; -webkit-print-color-adjust: exact; color: #111827; font-weight: bold; }
             h1, h2, h3 { color: #111827; margin-bottom: 0.25rem; }
-            .header-banner { background-color: #111827; color: white; padding: 10px; text-align: center; -webkit-print-color-adjust: exact; margin-bottom: 15px;}
+            .header-banner { background-color: #09090b; color: #eab308; padding: 12px; text-align: center; -webkit-print-color-adjust: exact; margin-bottom: 15px; border-bottom: 3px solid #eab308;}
             .legal-footer { font-size: 9px; color: #4b5563; margin-top: 15px; border-top: 1px solid #d1d5db; padding-top: 5px; text-align: justify; }
             
             /* Ajustes para a grade superior na impressão */
@@ -89,10 +92,11 @@
 </head>
 <body class="min-h-screen">
 
+    <!-- LOGIN UI -->
     <div id="login-ui" class="flex items-center justify-center min-h-screen flex-col p-4">
         <div class="panel p-8 rounded-2xl shadow-2xl max-w-md w-full text-center border">
-            <h1 class="text-5xl font-black italic mb-2 tracking-tighter text-accent">POWFIT PRO</h1>
-            <p class="text-muted mb-8 text-sm">Plataforma Profissional de Prescrição Manual</p>
+            <h1 class="text-5xl font-black italic mb-2 tracking-tighter text-accent">DOLPHIN TRAINER</h1>
+            <p class="text-muted mb-8 text-sm">Plataforma Profissional de Prescrição & IA</p>
             <button id="btn-login" class="btn-primary w-full py-3 rounded-lg font-bold flex items-center justify-center gap-2">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.761H12.545z"/></svg>
                 Entrar com Google
@@ -101,13 +105,16 @@
         </div>
     </div>
 
+    <!-- MAIN APP UI -->
     <div id="app-ui" class="hidden flex flex-col md:flex-row min-h-screen">
+        <!-- Sidebar -->
         <aside class="panel w-full md:w-64 border-r md:min-h-screen flex flex-col shrink-0">
             <div class="p-4 border-b border-color flex justify-between items-center md:block">
                 <div>
-                    <h1 class="text-3xl font-black italic tracking-tighter text-accent">POWFIT PRO</h1>
+                    <h1 class="text-2xl font-black italic tracking-tighter text-accent">DOLPHIN TRAINER</h1>
                     <p id="user-email-display" class="text-xs text-muted mt-1 truncate max-w-[150px] md:max-w-full"></p>
                 </div>
+                <!-- Mobile Menu Button -->
                 <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-muted hover:text-white">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
@@ -123,30 +130,38 @@
                 </div>
             </nav>
             
+            <!-- Mobile Logout -->
             <div id="mobile-logout" class="hidden p-4 border-t border-color md:hidden">
                 <button id="btn-logout-mobile" class="text-sm text-red-500 hover:text-red-400 font-bold w-full text-left">🚪 Sair do Sistema</button>
             </div>
         </aside>
 
+        <!-- Main Content -->
         <main class="flex-1 p-4 md:p-8 overflow-y-auto h-screen relative">
             
+            <!-- ALERTS -->
             <div id="system-alert" class="hidden absolute top-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50 font-bold transition-opacity">
                 Mensagem
             </div>
 
+            <!-- VIEW: BUILDER (MONTAGEM) -->
             <div id="view-builder" class="hidden space-y-6 max-w-6xl mx-auto">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-color pb-4">
                     <div>
                         <h2 class="text-3xl font-bold mb-1" id="builder-title">Nova Ficha de Treino</h2>
-                        <p class="text-muted text-sm">Prancheta digital profissional. Você no controle.</p>
+                        <p class="text-muted text-sm">Prancheta digital profissional. Você e a IA no controle.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="clearBuilder()" class="px-4 py-2 rounded font-bold border border-color hover:bg-black/10 text-sm">🧹 Limpar</button>
-                        <button onclick="saveRoutine(false)" class="bg-gray-600 hover:bg-gray-500 text-white px-4 py-2 rounded font-bold text-sm shadow">💾 Apenas Salvar</button>
+                        <button id="btn-ai-renew" onclick="renewWorkoutWithAI()" class="bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-black px-4 py-2 rounded font-black text-sm shadow-lg flex items-center gap-1.5 transition-transform active:scale-95">
+                            ✨ Atualizar Ficha com IA (Subir Nível)
+                        </button>
+                        <button onclick="clearBuilder()" class="px-4 py-2 rounded font-bold border border-color hover:bg-white/10 text-sm">🧹 Limpar</button>
+                        <button onclick="saveRoutine(false)" class="bg-zinc-700 hover:bg-zinc-600 text-white px-4 py-2 rounded font-bold text-sm shadow">💾 Apenas Salvar</button>
                         <button onclick="saveRoutine(true)" class="btn-primary px-6 py-2 rounded font-bold shadow-lg flex items-center gap-2 text-base w-full sm:w-auto justify-center">🖨️ Salvar e Imprimir</button>
                     </div>
                 </div>
 
+                <!-- Responsável -->
                 <div class="panel p-5 rounded-xl border border-accent border-l-4 shadow-sm">
                     <h3 class="font-bold mb-3 text-sm tracking-wide uppercase text-accent">1. Profissional Responsável</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -161,6 +176,7 @@
                     </div>
                 </div>
 
+                <!-- Dados do Aluno -->
                 <div class="panel p-5 rounded-xl border shadow-sm">
                     <h3 class="font-bold mb-3 text-sm tracking-wide uppercase text-accent">2. Dados do Aluno</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 mb-4">
@@ -216,12 +232,15 @@
                     </div>
                 </div>
 
+                <!-- Estado de Saúde -->
                 <div class="panel p-5 rounded-xl border shadow-sm">
                     <h3 class="font-bold mb-3 text-sm tracking-wide uppercase text-accent">3. Estado de Saúde (Múltipla Seleção)</h3>
                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-sm" id="health-status-container">
-                        </div>
+                        <!-- Gerado via JS -->
+                    </div>
                 </div>
 
+                <!-- Montagem do Treino -->
                 <div class="panel p-5 rounded-xl border shadow-sm">
                     <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
                         <h3 class="font-bold text-sm tracking-wide uppercase text-accent">4. Montagem da Ficha</h3>
@@ -236,16 +255,20 @@
                         </div>
                     </div>
 
+                    <!-- Tabs Header -->
                     <div class="flex gap-1 border-b border-color mb-4 overflow-x-auto pb-1" id="tabs-header">
-                        </div>
+                        <!-- Gerado via JS -->
+                    </div>
                     
                     <div class="mb-4 flex flex-wrap gap-3 items-center">
                         <button onclick="addTab()" class="text-sm font-bold text-white bg-accent px-3 py-1 rounded hover:bg-accent-hover shadow">+ Nova Aba</button>
                         <button onclick="removeCurrentTab()" class="text-sm font-bold text-red-500 hover:text-red-400">🗑️ Remover Aba Atual</button>
                     </div>
 
+                    <!-- Tabs Content -->
                     <div id="tabs-content" class="overflow-x-auto pb-4">
-                        </div>
+                        <!-- Tabela ativa gerada via JS -->
+                    </div>
                     
                     <div class="mt-2 flex flex-wrap gap-3">
                         <button onclick="addExerciseRow()" class="btn-primary px-4 py-2 rounded font-bold text-sm shadow">+ Adicionar Exercício na Tabela</button>
@@ -253,12 +276,14 @@
                     </div>
                 </div>
 
+                <!-- Recomendações -->
                 <div class="panel p-5 rounded-xl border shadow-sm">
                     <h3 class="font-bold mb-3 text-sm tracking-wide uppercase text-accent">5. Recomendações Profissionais Livres</h3>
                     <textarea id="routine-obs" class="input-field w-full p-3 rounded border h-24 text-sm" placeholder="Escreva observações sobre hidratação, cadência, descanso, foco mental..."></textarea>
                 </div>
             </div>
 
+            <!-- VIEW: HISTÓRICO -->
             <div id="view-history" class="hidden space-y-6 max-w-6xl mx-auto">
                 <div class="border-b border-color pb-4">
                     <h2 class="text-3xl font-bold mb-1">Histórico de Fichas</h2>
@@ -288,12 +313,14 @@
                                 </tr>
                             </thead>
                             <tbody id="history-list" class="divide-y divide-[var(--border-color)]">
-                                </tbody>
+                                <!-- Gerado via JS -->
+                            </tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
+            <!-- VIEW: DASHBOARD (REDE) -->
             <div id="view-dashboard" class="hidden space-y-6 max-w-6xl mx-auto">
                 <div class="border-b border-color pb-4">
                     <h2 class="text-3xl font-bold mb-1">Gestão da Rede e Equipe</h2>
@@ -301,6 +328,7 @@
                 </div>
                 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Unidades -->
                     <div class="panel p-6 rounded-xl border shadow-sm">
                         <h3 class="text-xl font-bold mb-4 flex justify-between items-center text-accent">
                             Unidades (Franquias)
@@ -309,6 +337,7 @@
                         <div id="units-list" class="space-y-2 max-h-80 overflow-y-auto pr-2"></div>
                     </div>
 
+                    <!-- Membros -->
                     <div class="panel p-6 rounded-xl border shadow-sm">
                         <h3 class="text-xl font-bold mb-4 flex justify-between items-center text-accent">
                             Equipe Técnica
@@ -322,6 +351,7 @@
                 </div>
             </div>
 
+            <!-- VIEW: RELATORIOS -->
             <div id="view-reports" class="hidden space-y-6 max-w-6xl mx-auto">
                 <div class="border-b border-color pb-4">
                     <h2 class="text-3xl font-bold mb-1">Relatório de Produtividade</h2>
@@ -353,6 +383,9 @@
         </main>
     </div>
 
+    <!-- MODAIS -->
+
+    <!-- Modal: Adicionar Unidade -->
     <div id="modal-unit" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
         <div class="panel p-6 rounded-2xl border max-w-sm w-full shadow-2xl">
             <h3 class="text-xl font-bold mb-4 text-accent">Nova Unidade</h3>
@@ -364,6 +397,7 @@
         </div>
     </div>
 
+    <!-- Modal: Adicionar Membro -->
     <div id="modal-member" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
         <div class="panel p-6 rounded-2xl border max-w-md w-full shadow-2xl">
             <h3 class="text-xl font-bold mb-4 text-accent">Cadastrar Treinador</h3>
@@ -405,6 +439,7 @@
         </div>
     </div>
 
+    <!-- Modal: Exercícios Customizados -->
     <div id="modal-custom-ex" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
         <div class="panel p-6 rounded-2xl border max-w-md w-full shadow-2xl flex flex-col max-h-[90vh]">
             <h3 class="text-xl font-bold mb-4 text-accent">Exercícios Customizados</h3>
@@ -423,7 +458,8 @@
 
             <p class="text-xs font-bold mb-2">Seus Exercícios Salvos:</p>
             <div id="custom-ex-list" class="flex-1 overflow-y-auto space-y-2 min-h-[100px] border border-color rounded-lg p-2">
-                </div>
+                <!-- Gerado via JS -->
+            </div>
 
             <div class="flex justify-end gap-3 mt-4">
                 <button onclick="toggleModal('modal-custom-ex')" class="px-6 py-2 rounded border border-color font-bold hover:bg-black/10 dark:hover:bg-white/10">Fechar</button>
@@ -431,8 +467,10 @@
         </div>
     </div>
 
+    <!-- PRINT CONTAINER (Escondido na tela, visível na impressão) -->
     <div id="print-ui"></div>
 
+    <!-- SCRIPT DA APLICAÇÃO -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithCustomToken, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -474,12 +512,12 @@
 
         // --- BANCO DE DADOS FIXO ---
         const EXERCISES_DB = {
-            "PEITO": ["Supino Reto", "Supino Inclinado", "Supino Inclinado com Halteres", "Supino Fechado com Halteres", "Crucifixo no Cross", "Cross Over Alto", "Cross Over Baixo", "Crucifixo Reto", "Crucifixo Inclinado com Halteres", "Crucifixo Unilateral no Cross", "Peck Fly", "Pullover", "Flexão de Braço", "Flexão com Pés Elevados", "Flexão Explosiva"],
-            "COSTAS": ["Puxada Alta", "Puxada Alta Supinada", "Pulldown", "Remada Aberta", "Remada Baixa", "Remada Curvada", "Remada Curvada Supinada", "Remada Cavalinho (T-Bar)", "Serrote", "Facepull (puxada de cima para baixo)"],
+            "PEITO": ["Supino Reto", "Supino Inclinado", "Supino Inclinado com Halteres", "Supino Fechado com Halteres", "Cross Over", "Cross Over Alto", "Cross Over Baixo", "Crucifixo Reto", "Crucifixo Inclinado com Halteres", "Crucifixo na Máquina", "Peck Fly", "Peck Fly Unilateral", "Pullover", "Flexão de Braço", "Flexão com Pés Elevados", "Flexão Explosiva"],
+            "COSTAS": ["Puxada Alta", "Puxada de Frente Supinada", "Pulldown", "Remada Aberta", "Remada Baixa", "Remada Curvada", "Remada Curvada Supinada", "Remada Cavalinho (T-Bar)", "Serrote", "Facepull (puxada de cima para baixo)"],
             "PERNAS": ["Agachamento Livre", "Agachamento Taça", "Agachamento no Smith", "Agachamento com passada lateral", "Squat", "Hack Machine", "Leg 45°", "Leg 90°", "Agachamento Sumô", "Agachamento Sissy (Livre)", "Afundo", "Recuo", "Avanço", "Passada", "Búlgaro", "Step-up", "Levantamento Terra", "Levantamento Terra Romeno", "Terra Sumô", "Stiff", "Bom Dia", "Mesa Flexora", "Cadeira Flexora", "Elevação Pélvica no Banco", "Elevação Pélvica no Chão", "Elevação Pélvica Unilateral no Chão", "Extensão de Quadril (Glúteo Máximo)", "Extensão Cruzada (Glúteo Médio)", "Coice", "Cachorrinho", "Cadeira Extensora", "Adução", "Abdução", "Abdução Inclinada", "Flexão Nórdica", "Flexão Nórdica Invertida", "Panturrilha Livre", "Panturrilha no Leg Press", "Panturrilha Banco", "Panturrilha Squat", "Panturrilha Unilateral"],
             "BRAÇOS (BÍCEPS)": ["Rosca Direta", "Rosca Alternada", "Rosca 21", "Rosca Scott Barra W", "Rosca Scott Unilateral", "Rosca Scott com Halteres", "Rosca Martelo", "Rosca Cross", "Rosca Inversa", "Rosca 45°"],
             "BRAÇOS (TRÍCEPS)": ["Triceps Pulley Unilateral", "Tríceps Pulley Barra", "Tríceps Pulley Corda", "Tríceps Pulley Pegada Inversa", "Tríceps Francês na Corda", "Tríceps Francês com Halter", "Tríceps Francês Unilateral", "Tríceps Cruzado Polia Dupla", "Tríceps Coice Unilateral", "Tríceps Arremesso", "Tríceps Testa", "Mergulho no Banco"],
-            "OMBROS": ["Elevação Frontal", "Elevação Frontal no Cross", "Elevação Lateral", "Elevação Lateral Unilateral Cross", "Elevação Lateral Sentado", "Desenvolvimento com Halteres", "Desenvolvimento com Barra", "Arnold Press", "Elevação Borboleta", "Crucifixo Inverso Sentado com Halteres", "Crucifixo Inverso na Polia", "Crucifixo Inverso Unilateral na Polia", "Remada Alta", "Encolhimento (Trapézio)"],
+            "OMBROS": ["Elevação Frontal", "Elevação Frontal no Cross", "Elevação Lateral", "Elevação Lateral Unilateral Cross", "Elevação Lateral Sentado", "Desenvolvimento com Halteres", "Desenvolvimento com Barra", "Arnold Press", "Elevação Borboleta", "Crucifixo Inverso Sentado com Halteres", "Crucifixo Inverso na Polia", "Crucifixo Inverso Unilateral na Polia", "Facepull (puxada reta)", "Remada Alta", "Encolhimento (Trapézio)"],
             "ABDÔMEN": ["Infra com Elevação de Perna", "Abdominal Supra", "Abdominal Remador", "Abdominal Bicicleta", "Abdominal Twister com Peso", "Prancha", "Prancha Lateral", "Trituração de Cabos em Pé", "Isometria na parede"],
             "CARDIO": ["Bicicleta 10 Minutos", "Bicicleta 15 Minutos", "Bicicleta 20 Minutos", "Esteira 10 Minutos", "Esteira 15 Minutos", "Esteira 20 Minutos", "Pular Corda"]
         };
@@ -516,27 +554,26 @@
             "👴 Idoso": "Foco em força, equilíbrio e mobilidade. Intensidade moderada com segurança."
         };
 
-        // NOVA TRADUÇÃO BIOMECÂNICA E DESPORTIVA (ESCONDE AS DOENÇAS)
         const TEXTS_HEALTH_TE = {
-            "🟢 Saudável": "Matriz prescritiva liberada para execução de alto rendimento. Prioridade na execução biomecânica, tempo sob tensão e falha muscular.",
-            "⚪ Sedentário": "Fase de Adaptação Biomecânica. Foco no aprendizado motor, técnica de execução pura e cadência antes da inserção de sobrecarga máxima.",
-            "🟡 Sobrepeso": "Foco Primário em Recomposição Corporal e Otimização Metabólica. Matriz prescritiva ajustada com maior densidade de volume para acelerar a oxidação lipídica.",
-            "🔴 Obesidade": "Foco Primário em Recomposição Corporal e Otimização Metabólica. Matriz prescritiva ajustada com maior densidade de volume para acelerar a oxidação lipídica.",
-            "⚖️ Baixo peso": "Foco em Hipertrofia Estrutural. Prioridade em exercícios base e progressão de carga sistêmica.",
-            "🍬 Diabetes": "Atenção ao Controle de Glicogênio. Recomendado gerenciamento rigoroso de energia intra-treino. Matriz prescritiva ajustada para evitar depleção severa.",
-            "❤️ Hipertensão": "Modulação de Picos de Tensão. Matriz prescritiva com cadência controlada e ajustes nos tempos de descanso para evitar sobrecarga de pressão intratorácica (Manobra de Valsalva).",
-            "🔵 Hipotensão": "Controle de Retorno Venoso. Intervalos dimensionados para evitar variações bruscas de alavanca e estabilizar o fluxo sistêmico.",
-            "💔 Problemas cardíacos": "Modulação de Esforço Cardiovascular. Controle estrito de intensidade e densidade intra-série.",
-            "🦴 Problemas articulares": "Restrição Biomecânica Identificada. Protocolo ajustado com foco em adequação de alavancas e limitação de amplitude extrema para preservar a integridade estrutural.",
-            "🫁 Problemas respiratórios": "Cadência e Oxigenação. Matriz ajustada para sincronização da fase concêntrica/excêntrica sem bloqueio respiratório prolongado.",
-            "⚠️ Lesões": "Restrição Biomecânica Identificada. Protocolo ajustado com foco em adequação de alavancas e limitação de amplitude extrema para preservar a integridade estrutural.",
-            "🤰 Gestante": "Modulação Estrutural de Base. Protocolo estabilizado com foco em isometria segura e sem compressão abdominal.",
-            "🤱 Lactante": "Matriz prescritiva liberada. Ajuste de hidratação intra-treino recomendado para compensação metabólica.",
-            "👴 Idoso": "Reforço Estrutural e Autonomia. Foco em estabilidade, fortalecimento de base e controle motor."
+            "🟢 Saudável": "Manter treinos regulares de 3–5x por semana, combinando musculação e atividades cardiovasculares. A constância, descanso adequado e boa alimentação contribuem para melhores resultados.",
+            "⚪ Sedentário": "O início deve ser gradual, com treinos leves e foco na adaptação do corpo. A prioridade é desenvolver constância, aprender a execução correta e evitar excesso de carga.",
+            "🟡 Sobrepeso": "A prática regular de musculação associada ao cardio pode contribuir para melhora do condicionamento físico e composição corporal. A progressão deve respeitar a individualidade e o nível de adaptação.",
+            "🔴 Obesidade": "É recomendado iniciar com exercícios de menor impacto e progressão gradual. A segurança, mobilidade e constância são prioridades durante o processo.",
+            "⚖️ Baixo peso": "A musculação pode auxiliar no ganho de massa muscular quando associada a alimentação adequada e descanso. O treino deve priorizar evolução progressiva e recuperação muscular.",
+            "🍬 Diabetes": "Pessoas com diabetes devem manter acompanhamento médico regular antes e durante a prática de exercícios. A musculação pode auxiliar na rotina de atividade física quando liberada por profissional de saúde. Em casos de tontura, mal-estar ou alteração de glicemia, o treino deve ser interrompido e o aluno deve procurar orientação médica.",
+            "❤️ Hipertensão": "Pessoas com hipertensão devem manter acompanhamento médico regular e respeitar as orientações profissionais. Durante o treino, é importante evitar prender a respiração e controlar a intensidade dos exercícios.",
+            "🔵 Hipotensão": "Pessoas com hipotensão devem evitar mudanças bruscas de posição durante o treino. Manter boa hidratação e respeitar a intensidade adequada ajuda a reduzir episódios de mal-estar.",
+            "💔 Problemas cardíacos": "A prática de exercícios deve ocorrer apenas com liberação e acompanhamento médico. O treino deve respeitar limites individuais, com controle de intensidade e atenção aos sinais do corpo.",
+            "🦴 Problemas articulares": "Exercícios com menor impacto e maior controle de movimento costumam ser mais indicados. O acompanhamento profissional e a adaptação dos exercícios ajudam na segurança durante o treino.",
+            "🫁 Problemas respiratórios": "A progressão do treino deve ser gradual e respeitar a capacidade respiratória individual. Em caso de falta de ar excessiva ou desconforto, o exercício deve ser interrompido.",
+            "⚠️ Lesões": "A adaptação dos exercícios deve respeitar a limitação existente e evitar dor durante a execução. Em situações de lesão, é importante seguir orientação profissional adequada antes da prática.",
+            "🤰 Gestante": "A prática de exercícios deve ocorrer com liberação médica e acompanhamento adequado. O foco deve ser segurança, mobilidade e bem-estar, evitando impacto excessivo e situações de risco.",
+            "🤱 Lactante": "A atividade física pode ser mantida normalmente, respeitando a recuperação individual e mantendo boa hidratação e alimentação adequada.",
+            "👴 Idoso": "A musculação pode contribuir para força, equilíbrio, mobilidade e autonomia. O treino deve respeitar limitações individuais, com intensidade moderada e foco na segurança."
         };
 
         const LEGAL_PEF = "⚠️ OBSERVAÇÃO LEGAL – PROFISSIONAL DE EDUCAÇÃO FÍSICA<br>Conforme a Lei nº 9.696/1998, Art. 1º, o exercício das atividades de Educação Física e a designação de Profissional de Educação Física são prerrogativas dos profissionais regularmente registrados no CREF. O Art. 3º da mesma lei estabelece que compete ao profissional de Educação Física coordenar, planejar, programar, supervisionar, organizar, avaliar e executar treinamentos especializados nas áreas de atividades físicas e do desporto.";
-        const LEGAL_TE = "⚠️ OBSERVAÇÃO LEGAL – TREINADOR ESPORTIVO<br>Conforme a Lei nº 14.597/2023 (Lei Geral do Esporte), Art. 75, a profissão de treinador esportivo é reconhecida e regulada no Brasil, com atuação de caráter técnico e esportivo voltada à preparação, supervisão, orientação e acompanhamento de treinos físicos e esportivos. O treinamento proposto respeita os limites individuais, priorizando segurança, execução correta e evolução progressiva, dentro da atuação técnica e esportiva permitida por lei. As recomendações desta ficha possuem caráter informativo e orientativo, voltadas ao treinamento esportivo e prática de musculação.";
+        const LEGAL_TE = "⚠️ OBSERVAÇÃO LEGAL – TREINADOR ESPORTIVO<br>Conforme a Lei nº 14.597/2023 (Lei Geral do Esporte), Art. 75, a profissão de treinador esportivo é reconhecida e regulada no Brasil, com atuação de caráter técnico e esportivo voltada à preparação, supervisão, orientação e acompanhamento de treinos físicos e esportivos. A atuação possui finalidade orientativa e não substitui avaliação médica, diagnóstico clínico, prescrição medicamentosa ou acompanhamento de profissionais da saúde. Em casos de doenças, lesões, gestação, limitações físicas, uso de medicações ou qualquer condição específica de saúde, recomenda-se avaliação prévia por profissional habilitado antes do início ou continuidade da prática de exercícios. O treinamento proposto respeita os limites individuais, priorizando segurança, execução correta e evolução progressiva, dentro da atuação técnica e esportiva permitida por lei. As recomendações desta ficha possuem caráter informativo e orientativo, voltadas ao treinamento esportivo e prática de musculação.";
 
         // --- SISTEMA DE ALERTA ---
         function showAlert(msg, isError = false) {
@@ -594,7 +631,7 @@
             }
         });
 
-        // --- FIREBASE DATABASE LOGIC ---
+        // --- FIREBASE DATABASE LOGIC (MANDATORY RULE 1) ---
         const getPath = (collName) => collection(db, 'artifacts', appId, 'users', currentUser.uid, collName);
         const getDocPath = (collName, docId) => doc(db, 'artifacts', appId, 'users', currentUser.uid, collName, docId);
 
@@ -626,6 +663,7 @@
             // Listen Routines (History)
             unsubscribes.push(onSnapshot(getPath('routines'), snap => {
                 state.routines = snap.docs.map(d => ({id: d.id, ...d.data()}));
+                // Sort by newest first
                 state.routines.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
                 renderHistory();
             }, e => console.error("Error Routines:", e)));
@@ -657,6 +695,7 @@
             document.getElementById(`view-${view}`).classList.remove('hidden');
             document.getElementById(`nav-${view}`).classList.add('text-accent', 'bg-black/10', 'dark:bg-white/10');
 
+            // Fechar menu mobile ao clicar
             document.getElementById('mobile-menu').classList.add('hidden');
             document.getElementById('mobile-logout').classList.add('hidden');
 
@@ -750,7 +789,7 @@
 
         // --- RELATÓRIOS ---
         window.generateReport = function() {
-            const monthStr = document.getElementById('report-month').value; 
+            const monthStr = document.getElementById('report-month').value; // YYYY-MM
             const unitFilter = document.getElementById('report-unit').value;
             
             let filteredRoutines = state.routines;
@@ -810,8 +849,8 @@
             
             printUi.innerHTML = `
                 <div class="header-banner">
-                    <h1 style="color:white; margin:0; font-style:italic;">POWFIT PRO</h1>
-                    <p style="margin:2px 0 0 0; font-size:12px;">RELATÓRIO DE PRODUTIVIDADE E DESEMPENHO</p>
+                    <h1 style="color:#eab308; margin:0; font-style:italic;">DOLPHIN TRAINER</h1>
+                    <p style="margin:2px 0 0 0; font-size:12px; color:white;">RELATÓRIO DE PRODUTIVIDADE E DESEMPENHO</p>
                 </div>
                 <div style="padding: 20px;">
                     <p><strong>Período Analisado:</strong> ${month}</p>
@@ -912,6 +951,7 @@
         window.removeCurrentTab = function() {
             if(state.workoutTabs.length <= 1) return showAlert("Deve haver pelo menos um treino.", true);
             state.workoutTabs = state.workoutTabs.filter(t => t.id !== state.activeTabId);
+            // Renomear sequencialmente
             state.workoutTabs.forEach((t, i) => {
                 t.id = String.fromCharCode(65 + i);
                 t.name = `Treino ${t.id}`;
@@ -960,7 +1000,7 @@
         function getExercisesForGroup(group) {
             if(!group) return [];
             const standard = EXERCISES_DB[group] || [];
-            const custom = state.customExercises.filter(c => c.group === group).map(c => ` ${c.name}`);
+            const custom = state.customExercises.filter(c => c.group === group).map(c => `[⭐] ${c.name}`);
             return [...standard, ...custom];
         }
 
@@ -1040,79 +1080,189 @@
                 return;
             }
             c.innerHTML = state.customExercises.map(ex => `
-                <div class="flex justify-between items-center p-2 bg-black/5 dark:bg-white/5 rounded">
-                    <div class="text-xs">
-                        <span class="font-bold text-accent">[${ex.group}]</span> ${ex.name}
+                    <div class="mb-4 flex flex-wrap gap-3 items-center">
+                        <button onclick="addTab()" class="text-sm font-bold bg-accent px-3 py-1 rounded hover:bg-accent-hover shadow">+ Nova Aba</button>
+                        <button onclick="removeCurrentTab()" class="text-sm font-bold text-red-500 hover:text-red-400">🗑️ Remover Aba Atual</button>
                     </div>
-                    <button onclick="deleteDocItem('custom_exercises', '${ex.id}')" class="text-red-500 hover:bg-red-500 hover:text-white px-2 py-1 rounded text-xs">Excluir</button>
-                </div>
-            `).join('');
+        function getExercisesForGroup(group) {
+            if(!group) return [];
+            const standard = EXERCISES_DB[group] || [];
+            const custom = state.customExercises.filter(c => c.group === group).map(c => `[⭐] ${c.name}`);
+            return [...standard, ...custom];
         }
 
-        // --- SALVAR, EDITAR E IMPRIMIR ---
-        window.saveRoutine = async function(shouldPrint = false) {
-            if(!currentUser) return;
-            
-            const memberId = document.getElementById('builder-member').value;
-            if(!memberId) return showAlert("Selecione seu Perfil de Treinador (Passo 1).", true);
-            
+        // --- INTELIGÊNCIA ARTIFICIAL: RENOVAÇÃO E EVOLUÇÃO DE NÍVEL ---
+        window.renewWorkoutWithAI = async function() {
             const clientName = document.getElementById('client-name').value.trim();
-            if(!clientName) return showAlert("Nome do aluno é obrigatório.", true);
+            if (!clientName) {
+                return showAlert("Preencha o nome do aluno ou carregue uma ficha do Histórico para renovar.", true);
+            }
 
-            const member = state.members.find(m => m.id === memberId);
-            const unit = state.units.find(u => u.id === member.unitId);
-            const valDays = parseInt(document.getElementById('routine-validity').value);
-
-            const hasEmptyTabs = state.workoutTabs.some(t => t.rows.length === 0);
-            if(hasEmptyTabs && !confirm("Há abas de treino sem nenhum exercício. Deseja salvar mesmo assim?")) return;
-
-            const healthCbs = document.querySelectorAll('.health-cb:checked');
-            const healthStatuses = Array.from(healthCbs).map(cb => cb.value);
-
-            const now = new Date();
-            const expDate = new Date(now);
-            expDate.setDate(expDate.getDate() + valDays);
-
-            const createdDate = state.editingRoutineId ? state.editingRoutineCreatedAt : now.toISOString();
-
-            const routineData = {
-                memberId,
-                unitId: member.unitId,
-                clientName,
-                clientAge: document.getElementById('client-age').value,
-                clientWeight: document.getElementById('client-weight').value,
-                clientHeight: document.getElementById('client-height').value,
-                clientGender: document.getElementById('client-gender').value,
-                level: document.getElementById('client-level').value,
-                frequency: document.getElementById('client-freq').value,
-                objective: document.getElementById('client-obj').value,
-                healthStatuses,
-                validityDays: valDays,
-                obs: document.getElementById('routine-obs').value,
-                tabs: state.workoutTabs,
-                createdAt: createdDate,
-                updatedAt: now.toISOString(),
-                expirationDate: expDate.toISOString()
-            };
+            const btn = document.getElementById('btn-ai-renew');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-spin inline-block">⏳</span> Processando IA...`;
 
             try {
-                if(state.editingRoutineId) {
-                    await updateDoc(getDocPath('routines', state.editingRoutineId), routineData);
-                    showAlert("Ficha ATUALIZADA com sucesso!");
-                } else {
-                    await addDoc(getPath('routines'), routineData);
-                    showAlert("Ficha CRIADA com sucesso!");
+                // 1. Subir o nível do aluno automaticamente
+                const levelSelect = document.getElementById('client-level');
+                const currentLevel = levelSelect.value;
+                let nextLevel = currentLevel;
+                if (currentLevel === 'Iniciante') nextLevel = 'Intermediário';
+                else if (currentLevel === 'Intermediário') nextLevel = 'Avançado';
+                else nextLevel = 'Avançado'; // Mantém no topo com periodização avançada
+
+                levelSelect.value = nextLevel;
+
+                // 2. Coletar perfil do aluno
+                const age = document.getElementById('client-age').value || 'Não informada';
+                const weight = document.getElementById('client-weight').value || 'Não informado';
+                const height = document.getElementById('client-height').value || 'Não informada';
+                const gender = document.getElementById('client-gender').value;
+                const freq = document.getElementById('client-freq').value;
+                const obj = document.getElementById('client-obj').value;
+                const healthStatuses = Array.from(document.querySelectorAll('.health-cb:checked')).map(cb => cb.value);
+
+                // 3. Montar banco de exercícios completo (Padrão + Customizados)
+                const availableExercisesByGroup = {};
+                for (const group of Object.keys(EXERCISES_DB)) {
+                    const customForGroup = state.customExercises
+                        .filter(c => c.group === group)
+                        .map(c => `[⭐] ${c.name}`);
+                    availableExercisesByGroup[group] = [...EXERCISES_DB[group], ...customForGroup];
                 }
-                
-                if(shouldPrint) {
-                    generatePrintView(routineData, member, unit, routineData.createdAt);
-                    window.print();
-                } else {
-                    switchView('history');
+
+                // 4. Preparar contexto do treino anterior (para variar estímulos)
+                const previousWorkoutSummary = JSON.stringify(state.workoutTabs);
+
+                const systemPrompt = `Você é o motor de inteligência artificial especialista em prescrição de treinamento físico da plataforma Dolphin Trainer.
+Sua tarefa é RENOVAR e EVOLUIR a ficha de treino de um aluno, aplicando sobrecarga progressiva, variação de estímulos e periodização profissional.
+REGRAS ESTRITAS:
+1. Você DEVE escolher exercícios EXCLUSIVAMENTE da lista fornecida em 'bancoDeExercicios'. Copie o nome exato do exercício (incluindo '[⭐] ' se houver).
+2. O aluno acabou de subir para o nível: ${nextLevel}. Ajuste o volume, intensidade, séries, repetições e técnicas avançadas (de 'tecnicasPermitidas') de acordo com esse novo nível e o objetivo (${obj}).
+3. Respeite rigorosamente as condições de saúde/restrições do aluno: ${healthStatuses.length > 0 ? healthStatuses.join(', ') : 'Nenhuma restrição'}.
+4. Varie os exercícios em relação ao treino anterior para evitar platô muscular, mantendo a coerência da divisão de treino (${freq}).
+5. Retorne APENAS um JSON válido seguindo exatamente o schema solicitado.`;
+
+                const userPrompt = JSON.stringify({
+                    aluno: { nome: clientName, genero: gender, idade: age, peso: weight, altura: height, novoNivel: nextLevel, frequencia: freq, objetivo: obj, saude: healthStatuses },
+                    treinoAnterior: previousWorkoutSummary,
+                    tecnicasPermitidas: TECHNIQUES,
+                    bancoDeExercicios: availableExercisesByGroup
+                });
+
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userPrompt }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                tabs: {
+                                    type: "ARRAY",
+                                    description: "Lista de divisões de treino (ex: Treino A, Treino B, Treino C)",
+                                    items: {
+                                        type: "OBJECT",
+                                        properties: {
+                                            id: { type: "STRING", description: "Letra da aba: A, B, C, etc." },
+                                            name: { type: "STRING", description: "Nome da aba: Treino A, Treino B, etc." },
+                                            rows: {
+                                                type: "ARRAY",
+                                                items: {
+                                                    type: "OBJECT",
+                                                    properties: {
+                                                        group: { type: "STRING", description: "Exatamente uma das chaves de bancoDeExercicios" },
+                                                        exercise: { type: "STRING", description: "Nome exato do exercício pertencente ao grupo" },
+                                                        sets: { type: "STRING", description: "Número de séries, ex: '4'" },
+                                                        reps: { type: "STRING", description: "Faixa de repetições, ex: '10-12'" },
+                                                        tech: { type: "STRING", description: "Uma das técnicas permitidas" },
+                                                        obs: { type: "STRING", description: "Cadência, descanso ou dica biomecânica" }
+                                                    },
+                                                    required: ["group", "exercise", "sets", "reps", "tech", "obs"]
+                                                }
+                                            }
+                                        },
+                                        required: ["id", "name", "rows"]
+                                    }
+                                },
+                                recomendacoesGerais: {
+                                    type: "STRING",
+                                    description: "Observações profissionais atualizadas para esta nova fase e nível do aluno."
+                                }
+                            },
+                            required: ["tabs", "recomendacoesGerais"]
+                        }
+                    }
+                };
+
+                // Chamada com Exponential Backoff
+                let response;
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) break;
+                    await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
                 }
-            } catch(e) {
-                console.error("Erro ao salvar ficha:", e);
-                showAlert("Erro ao salvar. Verifique a conexão.", true);
+
+                if (!response || !response.ok) throw new Error("Falha na comunicação com a IA.");
+
+                const result = await response.json();
+                const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawJson) throw new Error("Resposta vazia da IA.");
+
+                const aiData = JSON.parse(rawJson);
+
+                if (aiData.tabs && aiData.tabs.length > 0) {
+                    // Sanitizar para garantir que grupo e exercício existam
+                    aiData.tabs.forEach((tab, idx) => {
+                        tab.id = String.fromCharCode(65 + idx);
+                        tab.name = `Treino ${tab.id}`;
+                        tab.rows = (tab.rows || []).map(r => {
+                            const validGroup = EXERCISES_DB[r.group] ? r.group : Object.keys(EXERCISES_DB)[0];
+                            const validExercises = getExercisesForGroup(validGroup);
+                            const validEx = validExercises.includes(r.exercise) ? r.exercise : validExercises[0];
+                            const validTech = TECHNIQUES.includes(r.tech) ? r.tech : 'Nenhuma';
+                            return {
+                                group: validGroup,
+                                exercise: validEx,
+                                sets: r.sets || '3',
+                                reps: r.reps || '10-12',
+                                tech: validTech,
+                                obs: r.obs || ''
+                            };
+                        });
+                    });
+
+                    // Trata renovação como uma nova ficha atualizada (mantendo histórico anterior intacto)
+                    state.editingRoutineId = null;
+                    state.editingRoutineCreatedAt = null;
+                    document.getElementById('builder-title').innerText = `Renovação IA (${nextLevel}): ${clientName}`;
+                    document.getElementById('client-name').value = clientName.replace(' (Cópia)', '');
+
+                    state.workoutTabs = aiData.tabs;
+                    state.activeTabId = state.workoutTabs[0].id;
+
+                    if (aiData.recomendacoesGerais) {
+                        document.getElementById('routine-obs').value = aiData.recomendacoesGerais;
+                    }
+
+                    renderTabs();
+                    renderTable();
+                    showAlert(`✨ Ficha renovada com IA! Nível atualizado para ${nextLevel}.`);
+                }
+            } catch (err) {
+                console.error("Erro na IA:", err);
+                showAlert("Erro ao gerar renovação com IA. Tente novamente.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
             }
         }
 
@@ -1137,11 +1287,13 @@
                 return;
             }
 
+            // Uso da classe forçada history-row e estilos in-line de segurança (Evitar bug do navegador)
             list.innerHTML = filtered.map(r => {
                 const isExpired = new Date(r.expirationDate) < now;
                 const m = state.members.find(mem => mem.id === r.memberId);
                 const trainerName = m ? m.name : 'Desconhecido';
                 
+                // Formatar Data Br
                 const dObj = new Date(r.createdAt || r.updatedAt);
                 const dateStr = dObj.toLocaleDateString('pt-BR');
 
@@ -1157,14 +1309,27 @@
                             </span>
                         </td>
                         <td class="p-3 text-right space-x-1 whitespace-nowrap">
-                            <button onclick="copyRoutine('${r.id}')" class="text-purple-500 hover:text-purple-400 font-bold text-sm bg-purple-500/10 px-2 py-1 rounded transition-colors" title="Duplicar / Copiar Ficha">📄 Copiar</button>
-                            <button onclick="editRoutine('${r.id}')" class="text-blue-500 hover:text-blue-400 font-bold text-sm bg-blue-500/10 px-2 py-1 rounded transition-colors" title="Editar Ficha Original">✏️ Editar</button>
-                            <button onclick="printRoutineFromHistory('${r.id}')" class="text-gray-500 hover:text-gray-400 font-bold text-sm bg-gray-500/10 px-2 py-1 rounded transition-colors" title="Imprimir Diretamente">🖨️</button>
-                            <button onclick="deleteDocItem('routines', '${r.id}')" class="text-red-500 hover:text-red-400 font-bold text-sm bg-red-500/10 px-2 py-1 rounded transition-colors" title="Excluir Ficha">🗑️</button>
+                            <button onclick="renewFromHistory('${r.id}')" class="text-yellow-400 hover:text-yellow-300 font-bold text-sm bg-yellow-500/10 px-2 py-1 rounded transition-colors" title="Renovar Ficha com IA e Subir Nível">✨ Renovar IA</button>
+                            <button onclick="copyRoutine('${r.id}')" class="text-purple-400 hover:text-purple-300 font-bold text-sm bg-purple-500/10 px-2 py-1 rounded transition-colors" title="Duplicar / Copiar Ficha">📄 Copiar</button>
+                            <button onclick="editRoutine('${r.id}')" class="text-blue-400 hover:text-blue-300 font-bold text-sm bg-blue-500/10 px-2 py-1 rounded transition-colors" title="Editar Ficha Original">✏️ Editar</button>
+                            <button onclick="printRoutineFromHistory('${r.id}')" class="text-gray-400 hover:text-gray-300 font-bold text-sm bg-gray-500/10 px-2 py-1 rounded transition-colors" title="Imprimir Diretamente">🖨️</button>
+                            <button onclick="deleteDocItem('routines', '${r.id}')" class="text-red-400 hover:text-red-300 font-bold text-sm bg-red-500/10 px-2 py-1 rounded transition-colors" title="Excluir Ficha">🗑️</button>
                         </td>
                     </tr>
                 `;
             }).join('');
+        }
+
+        window.renewFromHistory = function(id) {
+            const r = state.routines.find(x => x.id === id);
+            if(!r) return;
+
+            state.editingRoutineId = null;
+            state.editingRoutineCreatedAt = null;
+            populateBuilderWithRoutineData(r);
+            document.getElementById('client-name').value = r.clientName.replace(' (Cópia)', '');
+            switchView('builder');
+            renewWorkoutWithAI();
         }
 
         window.editRoutine = function(id) {
@@ -1186,6 +1351,7 @@
             const r = state.routines.find(x => x.id === id);
             if(!r) return;
 
+            // CRUCIAL: Limpamos o ID de edição para que o sistema crie um NOVO registro ao salvar
             state.editingRoutineId = null;
             state.editingRoutineCreatedAt = null;
 
@@ -1219,24 +1385,9 @@
             document.getElementById('routine-validity').value = r.validityDays;
             document.getElementById('routine-obs').value = r.obs;
 
-            state.workoutTabs = JSON.parse(JSON.stringify(r.tabs));
+            state.workoutTabs = JSON.parse(JSON.stringify(r.tabs)); // Clone total
             if(state.workoutTabs.length > 0) state.activeTabId = state.workoutTabs[0].id;
-            else state.activeTabId = null;
-
-            calculateBMI();
-            toggleTheme();
-        }
-
-        window.printRoutineFromHistory = function(id) {
-            const r = state.routines.find(x => x.id === id);
-            if(!r) return;
-            const m = state.members.find(mem => mem.id === r.memberId) || { name: 'N/A', category: 'TE', uf: '' };
-            const u = state.units.find(un => un.id === r.unitId) || { name: 'N/A' };
-            generatePrintView(r, m, u, r.createdAt || r.updatedAt);
-            window.print();
-        }
-
-        // --- SISTEMA DE GERAÇÃO DO PDF (BLINDAGEM JURÍDICA APLICADA) ---
+        // --- SISTEMA DE GERAÇÃO DO PDF ---
         function generatePrintView(data, member, unit, creationDateISO) {
             const printUi = document.getElementById('print-ui');
             
@@ -1246,7 +1397,7 @@
             const expDate = new Date(data.expirationDate || new Date().toISOString());
             const validStr = expDate.toLocaleDateString('pt-BR');
 
-            // 1. Correção do Cabeçalho de Auditoria
+            // 1. Cabeçalho Técnico / Profissional
             let responsavelHtml = '';
             if (member.category === 'TE') {
                 responsavelHtml = `
@@ -1255,7 +1406,7 @@
                     <p style="margin:2px 0; font-size: 11px;"><strong>Unidade:</strong> ${unit.name} - ${member.uf}</p>
                     <br>
                     <h3 style="margin:6px 0 4px 0; font-size: 12px; text-transform:uppercase; color: #111827;">AUDITORIA METODOLÓGICA E BIOMECÂNICA</h3>
-                    <p style="margin:2px 0; font-size: 11px;"><strong>Consultoria Externa Assíncrona:</strong> Luiz André (CREF 008094-G/RN)</p>
+                    <p style="margin:2px 0; font-size: 11px;"><strong>Sistema:</strong> Dolphin Trainer - Matriz Desportiva</p>
                 `;
             } else {
                 // Se for PEF
@@ -1269,7 +1420,7 @@
 
             let html = `
                 <div class="header-banner">
-                    <h1 style="color:white; margin:0; font-style: italic; font-size: 24px; letter-spacing:-1px;">PowFitPro</h1>
+                    <h1 style="color:#eab308; margin:0; font-style: italic; font-size: 24px; letter-spacing:-1px;">Dolphin Trainer</h1>
                 </div>
                 
                 <div class="print-header-grid">
@@ -1291,23 +1442,21 @@
             const objText = TEXTS_OBJ[data.objective] || '';
             let healthTexts = '';
             
-            // 2. Correção da Tradução das Comorbidades
+            // 2. Tradução das Condições / Status Estrutural
             (data.healthStatuses || []).forEach(hs => {
                 if(member.category === 'PEF' && TEXTS_HEALTH_PEF[hs]) {
-                    // Mantém nome da doença para PEF
                     healthTexts += `<li style="margin-bottom:2px;"><strong>✔ ${hs.replace(/[^\w\s\u00C0-\u00FF]/gi, '').trim()}:</strong> ${TEXTS_HEALTH_PEF[hs]}</li>`;
                 } else if (member.category === 'TE' && TEXTS_HEALTH_TE[hs]) {
-                    // Mascara o nome da doença para TE, foca apenas na Biomecânica
-                    healthTexts += `<li style="margin-bottom:2px;"><strong>✔ Status Estrutural (PowFit):</strong> ${TEXTS_HEALTH_TE[hs]}</li>`;
+                    healthTexts += `<li style="margin-bottom:2px;"><strong>✔ Status Estrutural (Dolphin Trainer):</strong> ${TEXTS_HEALTH_TE[hs]}</li>`;
                 }
             });
 
-            // 3. Correção do Aviso Padrão
+            // 3. Aviso Padrão
             let avisoPadraoHtml = '';
             if (member.category === 'TE') {
                 avisoPadraoHtml = `
                     <div style="margin-top: 10px; font-size: 11px; color: #111827;">
-                        <strong>AVISO DE AUDITORIA (SISTEMA POWFIT):</strong> A inteligência algorítmica e as matrizes de treinamento geradas por este sistema são submetidas à auditoria técnica assíncrona por Consultoria Externa (Luiz André - CREF 008094-G/RN), atestando exclusivamente a segurança biomecânica dos padrões de movimento. Este documento não constitui diagnóstico clínico, prescrição médica ou avaliação de saúde. A instrução prática no espaço físico foca estritamente no Desporto de Rendimento (Fisiculturismo e Musculação de Alto Rendimento), sem caráter de condicionamento físico generalista.
+                        <strong>AVISO DE AUDITORIA (SISTEMA DOLPHIN TRAINER):</strong> As matrizes de treinamento geradas por este sistema seguem padrões metodológicos e biomecânicos voltados exclusivamente à segurança dos padrões de movimento no âmbito esportivo. Este documento não constitui diagnóstico clínico, prescrição médica ou avaliação de saúde. A instrução prática no espaço físico foca estritamente no Desporto de Rendimento (Fisiculturismo e Musculação de Alto Rendimento), sem caráter de condicionamento físico generalista.
                     </div>
                 `;
             } else {
@@ -1345,7 +1494,7 @@
                             <tbody>
                 `;
                 tab.rows.forEach(r => {
-                    const exName = r.exercise; 
+                    const exName = r.exercise.replace('[⭐] ', ''); 
                     html += `
                         <tr>
                             <td>
@@ -1362,6 +1511,7 @@
                 html += `</tbody></table></div>`;
             });
 
+            // Recomendações Livres
             if(data.obs) {
                 html += `
                     <div class="avoid-break" style="margin-top: 15px;">
@@ -1371,6 +1521,7 @@
                 `;
             }
 
+            // Legal Footer
             const legalText = member.category === 'PEF' ? LEGAL_PEF : LEGAL_TE;
             html += `
                 <div class="legal-footer avoid-break">
