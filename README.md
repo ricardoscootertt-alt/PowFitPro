@@ -101,7 +101,10 @@
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.761H12.545z"/></svg>
                 Entrar com Google
             </button>
-            <p id="login-error" class="text-red-500 mt-4 text-sm hidden"></p>
+            <button id="btn-guest-login" class="mt-3 w-full py-2.5 rounded-lg font-bold border border-color text-muted hover:text-white hover:bg-white/5 text-sm transition-colors">
+                ⚡ Acesso Rápido (Modo Offline/Preview)
+            </button>
+            <p id="login-error" class="text-yellow-400 mt-4 text-xs hidden"></p>
         </div>
     </div>
 
@@ -593,24 +596,66 @@
         }
 
         // --- AUTH LOGIC (MANDATORY RULE 3) ---
-        document.getElementById('btn-login').addEventListener('click', async () => {
+        async function performFallbackAuth() {
             const errEl = document.getElementById('login-error');
             try {
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (fallbackErr) {
+                console.error("Erro no fallback de autenticação:", fallbackErr);
+                // Modo local de emergência caso o domínio não esteja autorizado no Firebase Console
+                errEl.innerText = "Domínio não autorizado no Firebase Auth. Entrando em modo de demonstração local...";
+                errEl.classList.remove('hidden');
+                currentUser = { uid: 'local-demo-user', email: 'treinador@dolphintrainer.local', isLocalFallback: true };
+                document.getElementById('login-ui').classList.add('hidden');
+                document.getElementById('app-ui').classList.remove('hidden');
+                document.getElementById('user-email-display').innerText = currentUser.email;
+                switchView('builder');
+                initHealthCheckboxes();
+                clearBuilder();
+            }
+        }
+
+        document.getElementById('btn-login').addEventListener('click', async () => {
+            const btn = document.getElementById('btn-login');
+            const errEl = document.getElementById('login-error');
+            btn.disabled = true;
+            errEl.classList.add('hidden');
+            
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
                     const provider = new GoogleAuthProvider();
+                    provider.setCustomParameters({ prompt: 'select_account' });
                     await signInWithPopup(auth, provider);
                 }
             } catch (error) {
-                console.error("Login erro", error);
-                errEl.innerText = "Erro no login Google. Tentando acesso anônimo...";
+                console.warn("Popup Google bloqueado ou domínio não autorizado:", error.code, error.message);
+                errEl.innerText = "Popup bloqueado pelo navegador/preview. Conectando automaticamente...";
                 errEl.classList.remove('hidden');
-                try { await signInAnonymously(auth); } catch(e) {}
+                await performFallbackAuth();
+            } finally {
+                btn.disabled = false;
             }
         });
 
-        const handleLogout = () => signOut(auth);
+        document.getElementById('btn-guest-login').addEventListener('click', async () => {
+            await performFallbackAuth();
+        });
+
+        const handleLogout = () => {
+            if (currentUser && currentUser.isLocalFallback) {
+                currentUser = null;
+                document.getElementById('login-ui').classList.remove('hidden');
+                document.getElementById('app-ui').classList.add('hidden');
+            } else {
+                signOut(auth);
+            }
+        };
         document.getElementById('btn-logout-desktop').addEventListener('click', handleLogout);
         document.getElementById('btn-logout-mobile').addEventListener('click', handleLogout);
 
