@@ -5,32 +5,32 @@
     <title>Dolphin Trainer - Plataforma Profissional</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Variáveis CSS para Tematização Dinâmica (Amarelo e Preto) */
+        /* Variáveis CSS para Tematização Dinâmica (Preto e Amarelo) */
         :root {
-            --bg-color: #09090b; /* Preto profundo */
-            --panel-bg: #141417; /* Grafite escuro */
+            --bg-color: #09090b; /* Preto Profundo */
+            --panel-bg: #141417; /* Grafite Escuro */
             --text-main: #fafafa;
             --text-muted: #a1a1aa;
-            --accent: #eab308; /* Amarelo Ouro / Vibrante */
+            --accent: #eab308; /* Amarelo Ouro */
             --accent-hover: #ca8a04;
-            --accent-text: #09090b;
+            --accent-contrast: #09090b;
             --border-color: #27272a;
             --input-bg: #18181b;
             --badge-expired-bg: #ef4444;
             --badge-active-bg: #10b981;
         }
 
-        /* Tema Feminino (Rosa Elegante) */
+        /* Tema Feminino (Amarelo Dourado sobre Preto/Carvão Elegante) */
         body.theme-female {
-            --bg-color: #fdf2f8; /* Pink 50 */
-            --panel-bg: #ffffff;
-            --text-main: #1f2937;
-            --text-muted: #6b7280;
-            --accent: #ec4899; /* Pink 500 */
-            --accent-hover: #db2777;
-            --accent-text: #ffffff;
-            --border-color: #e5e7eb;
-            --input-bg: #f9fafb;
+            --bg-color: #0c0a09;
+            --panel-bg: #1c1917;
+            --text-main: #fafaf9;
+            --text-muted: #a8a29e;
+            --accent: #facc15; /* Amarelo Vibrante */
+            --accent-hover: #eab308;
+            --accent-contrast: #09090b;
+            --border-color: #44403c;
+            --input-bg: #292524;
         }
 
         body {
@@ -48,7 +48,7 @@
         }
         .btn-primary {
             background-color: var(--accent);
-            color: var(--accent-text);
+            color: var(--accent-contrast);
             transition: background-color 0.2s;
         }
         .btn-primary:hover { background-color: var(--accent-hover); }
@@ -61,10 +61,10 @@
             color: var(--text-main) !important;
         }
         .history-row:hover {
-            background-color: rgba(234, 179, 8, 0.08) !important;
+            background-color: rgba(250, 204, 21, 0.08) !important;
         }
 
-        /* Estilos de Impressão (Fiel ao PDF solicitado) */
+        /* Estilos de Impressão */
         @media print {
             body { background: white; color: black; font-size: 11px; font-family: Arial, sans-serif; }
             #app-ui, #login-ui { display: none !important; }
@@ -73,12 +73,11 @@
             .avoid-break { page-break-inside: avoid; }
             table { width: 100%; border-collapse: collapse; margin-bottom: 0.5rem; }
             th, td { border: 1px solid #d1d5db; padding: 5px; text-align: left; }
-            th { background-color: #f3f4f6; -webkit-print-color-adjust: exact; color: #111827; font-weight: bold; }
-            h1, h2, h3 { color: #111827; margin-bottom: 0.25rem; }
-            .header-banner { background-color: #09090b; color: #eab308; padding: 10px; text-align: center; -webkit-print-color-adjust: exact; margin-bottom: 15px; border-bottom: 3px solid #eab308; }
+            th { background-color: #fef08a; -webkit-print-color-adjust: exact; color: #09090b; font-weight: bold; }
+            h1, h2, h3 { color: #09090b; margin-bottom: 0.25rem; }
+            .header-banner { background-color: #09090b; color: #facc15; padding: 10px; text-align: center; -webkit-print-color-adjust: exact; margin-bottom: 15px; border-bottom: 3px solid #eab308; }
             .legal-footer { font-size: 9px; color: #4b5563; margin-top: 15px; border-top: 1px solid #d1d5db; padding-top: 5px; text-align: justify; }
             
-            /* Ajustes para a grade superior na impressão */
             .print-header-grid { display: flex; justify-content: space-between; border-bottom: 2px solid #09090b; padding-bottom: 10px; margin-bottom: 15px; }
             .print-col-left { width: 50%; padding-right: 15px; }
             .print-col-right { width: 48%; }
@@ -97,7 +96,7 @@
 
     <div id="login-ui" class="flex items-center justify-center min-h-screen flex-col p-4">
         <div class="panel p-8 rounded-2xl shadow-2xl max-w-md w-full text-center border">
-            <h1 class="text-4xl md:text-5xl font-black italic mb-2 tracking-tighter text-accent">DOLPHIN TRAINER</h1>
+            <h1 class="text-4xl sm:text-5xl font-black italic mb-2 tracking-tighter text-accent">DOLPHIN TRAINER</h1>
             <p class="text-muted mb-8 text-sm">Plataforma Profissional de Prescrição Manual</p>
             <button id="btn-login" class="btn-primary w-full py-3 rounded-lg font-bold flex items-center justify-center gap-2">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.761H12.545z"/></svg>
@@ -114,16 +113,16 @@
                     <h1 class="text-2xl font-black italic tracking-tighter text-accent">DOLPHIN TRAINER</h1>
                     <p id="user-email-display" class="text-xs text-muted mt-1 truncate max-w-[150px] md:max-w-full"></p>
                 </div>
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-muted hover:text-yellow-400">
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-muted hover:text-white">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
             </div>
             
             <nav id="mobile-menu" class="hidden md:flex flex-1 p-4 flex-col gap-2">
-                <button onclick="switchView('builder')" class="text-left px-4 py-3 rounded-lg hover:bg-yellow-500/10 font-medium transition-colors flex items-center gap-2" id="nav-builder">🏋️ Montar Treino</button>
-                <button onclick="switchView('history')" class="text-left px-4 py-3 rounded-lg hover:bg-yellow-500/10 font-medium transition-colors flex items-center gap-2" id="nav-history">📂 Histórico e Edição</button>
-                <button onclick="switchView('dashboard')" class="text-left px-4 py-3 rounded-lg hover:bg-yellow-500/10 font-medium transition-colors flex items-center gap-2" id="nav-dashboard">🏢 Gestão da Rede</button>
-                <button onclick="switchView('reports')" class="text-left px-4 py-3 rounded-lg hover:bg-yellow-500/10 font-medium transition-colors flex items-center gap-2" id="nav-reports">📊 Produtividade</button>
+                <button onclick="switchView('builder')" class="text-left px-4 py-3 rounded-lg hover:bg-white/10 font-medium transition-colors flex items-center gap-2" id="nav-builder">🏋️ Montar Treino</button>
+                <button onclick="switchView('history')" class="text-left px-4 py-3 rounded-lg hover:bg-white/10 font-medium transition-colors flex items-center gap-2" id="nav-history">📂 Histórico e Edição</button>
+                <button onclick="switchView('dashboard')" class="text-left px-4 py-3 rounded-lg hover:bg-white/10 font-medium transition-colors flex items-center gap-2" id="nav-dashboard">🏢 Gestão da Rede</button>
+                <button onclick="switchView('reports')" class="text-left px-4 py-3 rounded-lg hover:bg-white/10 font-medium transition-colors flex items-center gap-2" id="nav-reports">📊 Produtividade</button>
                 <div class="mt-auto pt-4 border-t border-color md:block hidden">
                     <button id="btn-logout-desktop" class="text-sm text-red-500 hover:text-red-400 font-bold w-full text-left">🚪 Sair do Sistema</button>
                 </div>
@@ -136,7 +135,7 @@
 
         <main class="flex-1 p-4 md:p-8 overflow-y-auto h-screen relative">
             
-            <div id="system-alert" class="hidden absolute top-4 right-4 bg-yellow-500 text-black px-4 py-2 rounded shadow-lg z-50 font-bold transition-opacity">
+            <div id="system-alert" class="hidden absolute top-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50 font-bold transition-opacity">
                 Mensagem
             </div>
 
@@ -147,9 +146,32 @@
                         <p class="text-muted text-sm">Prancheta digital profissional. Você no controle.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="clearBuilder()" class="px-4 py-2 rounded font-bold border border-color hover:bg-yellow-500/10 text-sm">🧹 Limpar</button>
-                        <button onclick="saveRoutine(false)" class="bg-zinc-800 hover:bg-zinc-700 text-yellow-400 border border-yellow-500/30 px-4 py-2 rounded font-bold text-sm shadow">💾 Apenas Salvar</button>
+                        <button onclick="clearBuilder()" class="px-4 py-2 rounded font-bold border border-color hover:bg-white/10 text-sm">🧹 Limpar</button>
+                        <button onclick="saveRoutine(false)" class="bg-zinc-700 hover:bg-zinc-600 text-white px-4 py-2 rounded font-bold text-sm shadow">💾 Apenas Salvar</button>
                         <button onclick="saveRoutine(true)" class="btn-primary px-6 py-2 rounded font-bold shadow-lg flex items-center gap-2 text-base w-full sm:w-auto justify-center">🖨️ Salvar e Imprimir</button>
+                    </div>
+                </div>
+
+                <!-- BARRA DE COMANDO RÁPIDO PARA ATUALIZAÇÃO DE FICHAS -->
+                <div class="panel p-5 rounded-xl border-2 border-accent shadow-md">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <h3 class="font-bold text-sm tracking-wide uppercase text-accent">⚡ Comando Rápido de Ficha (Atualização em Lote)</h3>
+                        <span class="text-xs text-muted">Formato: <code class="text-accent">Treino A: Grupo / Exercício / Séries / Reps / Técnica / Observação.</code></span>
+                    </div>
+                    <textarea id="quick-command-input" class="input-field w-full p-3 rounded-lg border border-color focus:border-accent focus:outline-none h-28 text-xs sm:text-sm font-mono" placeholder="Cole ou escreva aqui, uma linha por exercício. Exemplo:&#10;Treino A: Peito / Supino Inclinado com Halteres / 4 / 8-12 / Drop set / Cadência 3s.&#10;Treino A: Costas / Puxada Alta / 4 / 10-12 / Nenhuma / Pico de contração."></textarea>
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                        <label class="flex items-center gap-2 text-xs text-muted cursor-pointer select-none">
+                            <input type="checkbox" id="quick-command-replace" class="rounded bg-transparent border-color text-accent">
+                            <span>Substituir exercícios existentes das abas mencionadas</span>
+                        </label>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="applyQuickCommand(false)" class="bg-zinc-800 hover:bg-zinc-700 text-accent border border-accent px-4 py-2 rounded-lg font-bold text-xs sm:text-sm shadow transition-colors">
+                                ⚡ Aplicar na Ficha
+                            </button>
+                            <button onclick="applyQuickCommand(true)" class="btn-primary px-4 py-2 rounded-lg font-bold text-xs sm:text-sm shadow transition-colors">
+                                ⚡💾 Aplicar e Salvar Agora
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -201,7 +223,7 @@
                             <label class="block text-xs font-bold mb-1">Altura (m)</label>
                             <input type="number" step="0.01" id="client-height" class="input-field w-full p-2.5 rounded border" oninput="calculateBMI()">
                         </div>
-                        <div class="flex flex-col justify-center bg-yellow-500/5 rounded p-2 border border-color">
+                        <div class="flex flex-col justify-center bg-white/5 rounded p-2 border border-color">
                             <span class="text-xs text-muted mb-1">Situação (IMC)</span>
                             <span class="font-bold text-sm" id="bmi-result">--</span>
                         </div>
@@ -225,7 +247,7 @@
                 <div class="panel p-5 rounded-xl border shadow-sm">
                     <h3 class="font-bold mb-3 text-sm tracking-wide uppercase text-accent">3. Estado de Saúde (Múltipla Seleção)</h3>
                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-sm" id="health-status-container">
-                        </div>
+                    </div>
                 </div>
 
                 <div class="panel p-5 rounded-xl border shadow-sm">
@@ -243,7 +265,7 @@
                     </div>
 
                     <div class="flex gap-1 border-b border-color mb-4 overflow-x-auto pb-1" id="tabs-header">
-                        </div>
+                    </div>
                     
                     <div class="mb-4 flex flex-wrap gap-3 items-center">
                         <button onclick="addTab()" class="text-sm font-bold btn-primary px-3 py-1 rounded shadow">+ Nova Aba</button>
@@ -251,11 +273,11 @@
                     </div>
 
                     <div id="tabs-content" class="overflow-x-auto pb-4">
-                        </div>
+                    </div>
                     
                     <div class="mt-2 flex flex-wrap gap-3">
                         <button onclick="addExerciseRow()" class="btn-primary px-4 py-2 rounded font-bold text-sm shadow">+ Adicionar Exercício na Tabela</button>
-                        <button onclick="toggleModal('modal-custom-ex')" class="bg-zinc-800 hover:bg-zinc-700 text-yellow-400 border border-yellow-500/30 px-4 py-2 rounded font-bold text-sm shadow">⚙️ Banco de Exercícios Customizados</button>
+                        <button onclick="toggleModal('modal-custom-ex')" class="bg-zinc-700 hover:bg-zinc-600 text-white px-4 py-2 rounded font-bold text-sm shadow">⚙️ Banco de Exercícios Customizados</button>
                     </div>
                 </div>
 
@@ -283,7 +305,7 @@
                     
                     <div class="overflow-x-auto bg-[var(--panel-bg)] rounded">
                         <table class="w-full text-sm text-left">
-                            <thead class="border-b border-color bg-yellow-500/10">
+                            <thead class="border-b border-color bg-white/5">
                                 <tr>
                                     <th class="p-3">Aluno</th>
                                     <th class="p-3">Treinador</th>
@@ -294,7 +316,7 @@
                                 </tr>
                             </thead>
                             <tbody id="history-list" class="divide-y divide-[var(--border-color)]">
-                                </tbody>
+                            </tbody>
                         </table>
                     </div>
                 </div>
@@ -334,7 +356,7 @@
                     <p class="text-muted text-sm">Controle quantitativo de fichas criadas.</p>
                 </div>
                 <div class="panel p-6 rounded-xl border shadow-sm">
-                    <div class="flex flex-wrap gap-4 mb-6 bg-yellow-500/5 p-4 rounded-lg border border-color">
+                    <div class="flex flex-wrap gap-4 mb-6 bg-white/5 p-4 rounded-lg">
                         <div class="flex-1 min-w-[200px]">
                             <label class="block text-xs font-bold mb-1">Mês de Referência</label>
                             <input type="month" id="report-month" class="input-field w-full p-2.5 rounded border">
@@ -347,7 +369,7 @@
                         </div>
                         <div class="flex items-end gap-2">
                             <button onclick="generateReport()" class="btn-primary px-5 py-2.5 rounded font-bold shadow h-[42px]">Gerar</button>
-                            <button onclick="printReport()" class="bg-zinc-800 text-yellow-400 border border-yellow-500/30 px-5 py-2.5 rounded font-bold hover:bg-zinc-700 shadow h-[42px]">🖨️ Imprimir</button>
+                            <button onclick="printReport()" class="bg-zinc-700 text-white px-5 py-2.5 rounded font-bold hover:bg-zinc-600 shadow h-[42px]">🖨️ Imprimir</button>
                         </div>
                     </div>
                     <div id="report-results" class="space-y-4">
@@ -362,7 +384,7 @@
     <div id="modal-unit" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-4">
         <div class="panel p-6 rounded-2xl border max-w-sm w-full shadow-2xl">
             <h3 class="text-xl font-bold mb-4 text-accent">Nova Unidade</h3>
-            <input type="text" id="unit-name" class="input-field w-full p-3 rounded-lg border mb-5" placeholder="Ex: Dolphin Fit Centro">
+            <input type="text" id="unit-name" class="input-field w-full p-3 rounded-lg border mb-5" placeholder="Ex: Dolphin Trainer Centro">
             <div class="flex justify-end gap-3">
                 <button onclick="toggleModal('modal-unit')" class="px-4 py-2 rounded font-bold hover:bg-white/10">Cancelar</button>
                 <button onclick="saveUnit()" class="btn-primary px-6 py-2 rounded font-bold shadow">Salvar</button>
@@ -415,7 +437,7 @@
         <div class="panel p-6 rounded-2xl border max-w-md w-full shadow-2xl flex flex-col max-h-[90vh]">
             <h3 class="text-xl font-bold mb-4 text-accent">Exercícios Customizados</h3>
             
-            <div class="space-y-3 mb-6 bg-yellow-500/5 p-4 rounded-lg border border-color">
+            <div class="space-y-3 mb-6 bg-white/5 p-4 rounded-lg">
                 <p class="text-xs font-bold mb-2">Adicionar Novo:</p>
                 <select id="custom-ex-group" class="input-field w-full p-2.5 rounded border text-sm">
                     <option value="PEITO">Peito</option><option value="COSTAS">Costas</option>
@@ -429,7 +451,7 @@
 
             <p class="text-xs font-bold mb-2">Seus Exercícios Salvos:</p>
             <div id="custom-ex-list" class="flex-1 overflow-y-auto space-y-2 min-h-[100px] border border-color rounded-lg p-2">
-                </div>
+            </div>
 
             <div class="flex justify-end gap-3 mt-4">
                 <button onclick="toggleModal('modal-custom-ex')" class="px-6 py-2 rounded border border-color font-bold hover:bg-white/10">Fechar</button>
@@ -444,7 +466,7 @@
         import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithCustomToken, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Firebase Config Setup (Preservado integralmente)
+        // Firebase Config Setup (Mantido intacto para preservar dados já salvos)
         let firebaseConfig;
         try {
             firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
@@ -522,7 +544,6 @@
             "👴 Idoso": "Foco em força, equilíbrio e mobilidade. Intensidade moderada com segurança."
         };
 
-        // NOVA TRADUÇÃO BIOMECÂNICA E DESPORTIVA (ESCONDE AS DOENÇAS)
         const TEXTS_HEALTH_TE = {
             "🟢 Saudável": "Matriz prescritiva liberada para execução de alto rendimento. Prioridade na execução biomecânica, tempo sob tensão e falha muscular.",
             "⚪ Sedentário": "Fase de Adaptação Biomecânica. Foco no aprendizado motor, técnica de execução pura e cadência antes da inserção de sobrecarga máxima.",
@@ -548,9 +569,9 @@
         function showAlert(msg, isError = false) {
             const el = document.getElementById('system-alert');
             el.innerText = msg;
-            el.className = `absolute top-4 right-4 px-4 py-2 rounded shadow-lg z-50 font-bold transition-opacity duration-300 ${isError ? 'bg-red-600 text-white' : 'bg-yellow-500 text-black'}`;
+            el.className = `absolute top-4 right-4 px-4 py-2 rounded shadow-lg z-50 font-bold transition-opacity duration-300 ${isError ? 'bg-red-500 text-white' : 'bg-yellow-400 text-zinc-950'}`;
             el.classList.remove('hidden');
-            setTimeout(() => { el.classList.add('hidden'); }, 3000);
+            setTimeout(() => { el.classList.add('hidden'); }, 3200);
         }
 
         // Menu Mobile Toggle
@@ -561,7 +582,7 @@
             logout.classList.toggle('hidden');
         }
 
-        // --- AUTH LOGIC (MANDATORY RULE 3) ---
+        // --- AUTH LOGIC ---
         document.getElementById('btn-login').addEventListener('click', async () => {
             const errEl = document.getElementById('login-error');
             try {
@@ -608,28 +629,24 @@
             if (!currentUser) return;
             clearListeners();
             
-            // Listen Units
             unsubscribes.push(onSnapshot(getPath('units'), snap => {
                 state.units = snap.docs.map(d => ({id: d.id, ...d.data()}));
                 renderUnits();
                 populateUnitSelects();
             }, e => console.error("Error Units:", e)));
 
-            // Listen Members
             unsubscribes.push(onSnapshot(getPath('members'), snap => {
                 state.members = snap.docs.map(d => ({id: d.id, ...d.data()}));
                 renderMembers();
                 updateBuilderMembers();
             }, e => console.error("Error Members:", e)));
 
-            // Listen Custom Exercises
             unsubscribes.push(onSnapshot(getPath('custom_exercises'), snap => {
                 state.customExercises = snap.docs.map(d => ({id: d.id, ...d.data()}));
                 renderCustomExercisesList();
                 if(state.activeTabId) renderTable();
             }, e => console.error("Error Custom Ex:", e)));
 
-            // Listen Routines (History)
             unsubscribes.push(onSnapshot(getPath('routines'), snap => {
                 state.routines = snap.docs.map(d => ({id: d.id, ...d.data()}));
                 state.routines.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -657,11 +674,11 @@
         window.switchView = function(view) {
             ['dashboard', 'builder', 'reports', 'history'].forEach(v => {
                 document.getElementById(`view-${v}`).classList.add('hidden');
-                document.getElementById(`nav-${v}`).classList.remove('text-accent', 'bg-yellow-500/10');
+                document.getElementById(`nav-${v}`).classList.remove('text-accent', 'bg-white/10');
             });
             
             document.getElementById(`view-${view}`).classList.remove('hidden');
-            document.getElementById(`nav-${view}`).classList.add('text-accent', 'bg-yellow-500/10');
+            document.getElementById(`nav-${view}`).classList.add('text-accent', 'bg-white/10');
 
             document.getElementById('mobile-menu').classList.add('hidden');
             document.getElementById('mobile-logout').classList.add('hidden');
@@ -695,7 +712,7 @@
         function renderUnits() {
             const c = document.getElementById('units-list');
             if(state.units.length === 0) c.innerHTML = '<p class="text-sm text-muted">Nenhuma unidade cadastrada.</p>';
-            else c.innerHTML = state.units.map(u => `<div class="p-3 bg-yellow-500/5 rounded-lg flex justify-between items-center border border-transparent hover:border-color">
+            else c.innerHTML = state.units.map(u => `<div class="p-3 bg-white/5 rounded-lg flex justify-between items-center border border-transparent hover:border-color">
                 <span class="font-bold text-sm">${u.name}</span> 
                 <button onclick="deleteDocItem('units', '${u.id}')" class="text-red-500 hover:bg-red-500 hover:text-white px-2 py-1 rounded text-xs transition-colors">Excluir</button>
             </div>`).join('');
@@ -744,9 +761,9 @@
             if(filtered.length === 0) c.innerHTML = '<p class="text-sm text-muted">Nenhum membro cadastrado.</p>';
             else c.innerHTML = filtered.map(m => {
                 const unitName = state.units.find(u => u.id === m.unitId)?.name || 'Sem unidade';
-                return `<div class="p-3 bg-yellow-500/5 rounded-lg flex justify-between items-center border border-transparent hover:border-color">
+                return `<div class="p-3 bg-white/5 rounded-lg flex justify-between items-center border border-transparent hover:border-color">
                     <div>
-                        <div class="font-bold text-sm">${m.name} <span class="text-[10px] btn-primary px-1.5 py-0.5 rounded ml-1">${m.category}</span></div>
+                        <div class="font-bold text-sm">${m.name} <span class="text-[10px] bg-yellow-400 text-zinc-950 font-black px-1.5 py-0.5 rounded ml-1">${m.category}</span></div>
                         <div class="text-xs text-muted">${unitName} - ${m.uf}</div>
                     </div>
                     <button onclick="deleteDocItem('members', '${m.id}')" class="text-red-500 hover:bg-red-500 hover:text-white px-2 py-1 rounded text-xs transition-colors">Excluir</button>
@@ -786,12 +803,12 @@
             }
 
             let html = `
-                <div class="bg-yellow-500/5 p-4 rounded-lg flex justify-between items-center mb-4 border border-color">
+                <div class="bg-white/5 p-4 rounded-lg flex justify-between items-center mb-4 border border-color">
                     <span class="font-bold">Total Geral no Período:</span>
                     <span class="text-2xl font-black text-accent">${filteredRoutines.length} fichas</span>
                 </div>
                 <table class="w-full text-left text-sm border border-color">
-                    <thead class="bg-yellow-500/10">
+                    <thead class="bg-white/10">
                         <tr><th class="p-3">Unidade | Treinador</th><th class="p-3 w-32 text-center">Quantidade</th></tr>
                     </thead>
                     <tbody>
@@ -816,8 +833,8 @@
             
             printUi.innerHTML = `
                 <div class="header-banner">
-                    <h1 style="color:#eab308; margin:0; font-style:italic;">DOLPHIN TRAINER</h1>
-                    <p style="margin:2px 0 0 0; font-size:12px; color:#ffffff;">RELATÓRIO DE PRODUTIVIDADE E DESEMPENHO</p>
+                    <h1 style="color:#facc15; margin:0; font-style:italic;">DOLPHIN TRAINER</h1>
+                    <p style="margin:2px 0 0 0; font-size:12px;">RELATÓRIO DE PRODUTIVIDADE E DESEMPENHO</p>
                 </div>
                 <div style="padding: 20px;">
                     <p><strong>Período Analisado:</strong> ${month}</p>
@@ -899,11 +916,142 @@
         function initHealthCheckboxes() {
             const c = document.getElementById('health-status-container');
             c.innerHTML = HEALTH_OPTIONS.map(opt => `
-                <label class="flex items-center gap-2 cursor-pointer p-2 rounded hover:bg-yellow-500/10 border border-transparent transition-colors">
+                <label class="flex items-center gap-2 cursor-pointer p-2 rounded hover:bg-white/5 border border-transparent transition-colors">
                     <input type="checkbox" value="${opt}" class="health-cb rounded bg-transparent border-color w-4 h-4 text-accent">
                     <span class="truncate select-none">${opt}</span>
                 </label>
             `).join('');
+        }
+
+        function normalizeGroup(rawGroup) {
+            if (!rawGroup) return '';
+            const clean = rawGroup.trim().toUpperCase()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            const map = {
+                "PEITO": "PEITO",
+                "PEITORAL": "PEITO",
+                "COSTAS": "COSTAS",
+                "DORSAIS": "COSTAS",
+                "DORSAL": "COSTAS",
+                "PERNAS": "PERNAS",
+                "PERNA": "PERNAS",
+                "MEMBROS INFERIORES": "PERNAS",
+                "INFERIORES": "PERNAS",
+                "BICEPS": "BRAÇOS (BÍCEPS)",
+                "BRACOS (BICEPS)": "BRAÇOS (BÍCEPS)",
+                "TRICEPS": "BRAÇOS (TRÍCEPS)",
+                "BRACOS (TRICEPS)": "BRAÇOS (TRÍCEPS)",
+                "OMBRO": "OMBROS",
+                "OMBROS": "OMBROS",
+                "ABDOMEN": "ABDÔMEN",
+                "ABDOMINAIS": "ABDÔMEN",
+                "CARDIO": "CARDIO",
+                "AEROBICO": "CARDIO"
+            };
+            if (map[clean]) return map[clean];
+            for (const key of Object.keys(EXERCISES_DB)) {
+                const normKey = key.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                if (normKey.includes(clean) || clean.includes(normKey)) return key;
+            }
+            return rawGroup.trim().toUpperCase();
+        }
+
+        function matchExerciseName(group, rawExercise) {
+            if (!rawExercise) return '';
+            const cleanEx = rawExercise.trim();
+            const available = getExercisesForGroup(group);
+            const found = available.find(ex => ex.trim().toLowerCase() === cleanEx.toLowerCase());
+            if (found) return found;
+            const partial = available.find(ex => ex.trim().toLowerCase().includes(cleanEx.toLowerCase()) || cleanEx.toLowerCase().includes(ex.trim().toLowerCase()));
+            return partial || cleanEx;
+        }
+
+        function matchTechnique(rawTech) {
+            if (!rawTech) return 'Nenhuma';
+            const clean = rawTech.trim().toLowerCase();
+            const found = TECHNIQUES.find(t => t.toLowerCase() === clean || t.toLowerCase().includes(clean));
+            return found || rawTech.trim();
+        }
+
+        function ensureTabExists(rawTabName) {
+            const trimmed = (rawTabName || 'Treino A').trim();
+            const normalizedTitle = /^treino\s+/i.test(trimmed)
+                ? 'Treino ' + trimmed.replace(/^treino\s+/i, '').toUpperCase()
+                : (trimmed.length === 1 ? `Treino ${trimmed.toUpperCase()}` : trimmed);
+
+            let tab = state.workoutTabs.find(t => t.name.toLowerCase() === normalizedTitle.toLowerCase());
+            if (!tab) {
+                const suffix = normalizedTitle.replace(/^treino\s+/i, '').trim();
+                const id = suffix || String.fromCharCode(65 + state.workoutTabs.length);
+                tab = { id, name: normalizedTitle, rows: [] };
+                state.workoutTabs.push(tab);
+            }
+            return tab;
+        }
+
+        // --- COMANDO RÁPIDO DE ATUALIZAÇÃO DE FICHAS ---
+        window.applyQuickCommand = async function(shouldSave = false) {
+            const rawText = document.getElementById('quick-command-input').value || '';
+            const replaceExisting = document.getElementById('quick-command-replace').checked;
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+            if (lines.length === 0) {
+                return showAlert("Cole ou digite ao menos uma linha no comando rápido.", true);
+            }
+
+            const touchedTabs = new Set();
+            let parsedCount = 0;
+
+            lines.forEach(line => {
+                // Remove ponto final solto se existir no final da linha
+                let working = line.replace(/\.\s*$/, '');
+                let tabName = state.activeTabId ? `Treino ${state.activeTabId}` : 'Treino A';
+                let payloadPart = working;
+
+                const colonIdx = working.indexOf(':');
+                if (colonIdx !== -1) {
+                    const possibleTab = working.slice(0, colonIdx).trim();
+                    if (possibleTab.length > 0 && possibleTab.length <= 25) {
+                        tabName = possibleTab;
+                        payloadPart = working.slice(colonIdx + 1).trim();
+                    }
+                }
+
+                const parts = payloadPart.split('/').map(p => p.trim());
+                const group = normalizeGroup(parts[0] || '');
+                const exercise = matchExerciseName(group, parts[1] || '');
+                const sets = parts[2] || '';
+                const reps = parts[3] || '';
+                const tech = matchTechnique(parts[4] || 'Nenhuma');
+                const obs = parts.slice(5).join(' / ').trim();
+
+                if (!group && !exercise) return;
+
+                const tab = ensureTabExists(tabName);
+                if (replaceExisting && !touchedTabs.has(tab.id)) {
+                    tab.rows = [];
+                }
+                touchedTabs.add(tab.id);
+
+                tab.rows.push({ group, exercise, sets, reps, tech, obs });
+                parsedCount++;
+            });
+
+            if (parsedCount === 0) {
+                return showAlert("Não foi possível identificar exercícios nas linhas informadas.", true);
+            }
+
+            if (touchedTabs.size > 0) {
+                state.activeTabId = Array.from(touchedTabs)[0];
+            }
+
+            renderTabs();
+            renderTable();
+            showAlert(`${parsedCount} linha(s) aplicada(s) à ficha!`);
+
+            if (shouldSave) {
+                await saveRoutine(false);
+            }
         }
 
         window.addTab = function() {
@@ -936,7 +1084,7 @@
         function renderTabs() {
             const c = document.getElementById('tabs-header');
             c.innerHTML = state.workoutTabs.map(t => `
-                <button onclick="switchTab('${t.id}')" class="px-5 py-2.5 rounded-t-lg font-bold border-b-4 whitespace-nowrap transition-colors text-sm ${t.id === state.activeTabId ? 'border-accent text-accent bg-yellow-500/10 shadow-inner' : 'border-transparent text-muted hover:bg-yellow-500/5'}">
+                <button onclick="switchTab('${t.id}')" class="px-5 py-2.5 rounded-t-lg font-bold border-b-4 whitespace-nowrap transition-colors text-sm ${t.id === state.activeTabId ? 'border-accent text-accent bg-white/5 shadow-inner' : 'border-transparent text-muted hover:bg-white/5'}">
                     ${t.name}
                 </button>
             `).join('');
@@ -974,17 +1122,17 @@
             const tab = state.workoutTabs.find(t => t.id === state.activeTabId);
             const c = document.getElementById('tabs-content');
             
-            if(tab.rows.length === 0) {
+            if(!tab || tab.rows.length === 0) {
                 c.innerHTML = `<div class="text-center p-12 text-muted border-dashed border-2 border-color rounded-xl flex flex-col items-center justify-center">
                     <span class="text-3xl mb-2">📋</span>
-                    <p>Nenhum exercício neste treino. Adicione abaixo.</p>
+                    <p>Nenhum exercício neste treino. Adicione abaixo ou use o Comando Rápido.</p>
                 </div>`;
                 return;
             }
 
             let html = `
                 <table class="w-full text-sm min-w-[900px] border border-color rounded-lg overflow-hidden block sm:table">
-                    <thead class="text-left bg-yellow-500/10 border-b border-color">
+                    <thead class="text-left bg-white/10 border-b border-color">
                         <tr>
                             <th class="p-3 w-40 text-main">Grupo Muscular</th>
                             <th class="p-3 text-main">Exercício</th>
@@ -999,22 +1147,28 @@
             `;
 
             tab.rows.forEach((row, i) => {
-                const groupOpts = '<option value="">Selecionar...</option>' + Object.keys(EXERCISES_DB).map(g => `<option value="${g}" ${row.group===g?'selected':''}>${g}</option>`).join('');
+                const baseGroups = Object.keys(EXERCISES_DB);
+                const groupList = row.group && !baseGroups.includes(row.group) ? [...baseGroups, row.group] : baseGroups;
+                const groupOpts = '<option value="">Selecionar...</option>' + groupList.map(g => `<option value="${g}" ${row.group===g?'selected':''}>${g}</option>`).join('');
                 
                 let exOpts = '<option value="">Grupo primeiro</option>';
                 if(row.group) {
-                    exOpts = '<option value="">Selecionar...</option>' + getExercisesForGroup(row.group).map(ex => `<option value="${ex}" ${row.exercise===ex?'selected':''}>${ex}</option>`).join('');
+                    const exList = getExercisesForGroup(row.group);
+                    const fullExList = row.exercise && !exList.includes(row.exercise) ? [...exList, row.exercise] : exList;
+                    exOpts = '<option value="">Selecionar...</option>' + fullExList.map(ex => `<option value="${ex}" ${row.exercise===ex?'selected':''}>${ex}</option>`).join('');
                 }
 
+                const techList = row.tech && !TECHNIQUES.includes(row.tech) ? [...TECHNIQUES, row.tech] : TECHNIQUES;
+
                 html += `
-                    <tr class="border-b border-color hover:bg-yellow-500/5 transition-colors">
+                    <tr class="border-b border-color hover:bg-white/5 transition-colors">
                         <td class="p-2"><select class="input-field w-full p-2 rounded text-xs" onchange="updateRow(${i}, 'group', this.value)">${groupOpts}</select></td>
                         <td class="p-2"><select class="input-field w-full p-2 rounded text-xs font-bold" onchange="updateRow(${i}, 'exercise', this.value)">${exOpts}</select></td>
                         <td class="p-2"><input type="text" placeholder="Ex: 4" class="input-field w-full p-2 rounded text-xs text-center font-bold" value="${row.sets}" onchange="updateRow(${i}, 'sets', this.value)"></td>
                         <td class="p-2"><input type="text" placeholder="Ex: 10-12" class="input-field w-full p-2 rounded text-xs text-center font-bold" value="${row.reps}" onchange="updateRow(${i}, 'reps', this.value)"></td>
                         <td class="p-2">
                             <select class="input-field w-full p-2 rounded text-xs" onchange="updateRow(${i}, 'tech', this.value)">
-                                ${TECHNIQUES.map(t => `<option value="${t}" ${row.tech===t?'selected':''}>${t}</option>`).join('')}
+                                ${techList.map(t => `<option value="${t}" ${row.tech===t?'selected':''}>${t}</option>`).join('')}
                             </select>
                         </td>
                         <td class="p-2"><input type="text" placeholder="Descanso..." class="input-field w-full p-2 rounded text-xs" value="${row.obs}" onchange="updateRow(${i}, 'obs', this.value)"></td>
@@ -1046,7 +1200,7 @@
                 return;
             }
             c.innerHTML = state.customExercises.map(ex => `
-                <div class="flex justify-between items-center p-2 bg-yellow-500/5 rounded">
+                <div class="flex justify-between items-center p-2 bg-white/5 rounded">
                     <div class="text-xs">
                         <span class="font-bold text-accent">[${ex.group}]</span> ${ex.name}
                     </div>
@@ -1106,7 +1260,9 @@
                     await updateDoc(getDocPath('routines', state.editingRoutineId), routineData);
                     showAlert("Ficha ATUALIZADA com sucesso!");
                 } else {
-                    await addDoc(getPath('routines'), routineData);
+                    const docRef = await addDoc(getPath('routines'), routineData);
+                    state.editingRoutineId = docRef.id;
+                    state.editingRoutineCreatedAt = createdDate;
                     showAlert("Ficha CRIADA com sucesso!");
                 }
                 
@@ -1163,8 +1319,8 @@
                             </span>
                         </td>
                         <td class="p-3 text-right space-x-1 whitespace-nowrap">
-                            <button onclick="copyRoutine('${r.id}')" class="text-yellow-400 hover:text-yellow-300 font-bold text-sm bg-yellow-500/10 px-2 py-1 rounded transition-colors" title="Duplicar / Copiar Ficha">📄 Copiar</button>
-                            <button onclick="editRoutine('${r.id}')" class="text-amber-300 hover:text-amber-200 font-bold text-sm bg-amber-500/10 px-2 py-1 rounded transition-colors" title="Editar Ficha Original">✏️ Editar</button>
+                            <button onclick="copyRoutine('${r.id}')" class="text-purple-400 hover:text-purple-300 font-bold text-sm bg-purple-500/10 px-2 py-1 rounded transition-colors" title="Duplicar / Copiar Ficha">📄 Copiar</button>
+                            <button onclick="editRoutine('${r.id}')" class="text-yellow-400 hover:text-yellow-300 font-bold text-sm bg-yellow-400/10 px-2 py-1 rounded transition-colors" title="Editar Ficha Original">✏️ Editar</button>
                             <button onclick="printRoutineFromHistory('${r.id}')" class="text-zinc-300 hover:text-white font-bold text-sm bg-white/10 px-2 py-1 rounded transition-colors" title="Imprimir Diretamente">🖨️</button>
                             <button onclick="deleteDocItem('routines', '${r.id}')" class="text-red-500 hover:text-red-400 font-bold text-sm bg-red-500/10 px-2 py-1 rounded transition-colors" title="Excluir Ficha">🗑️</button>
                         </td>
@@ -1242,7 +1398,7 @@
             window.print();
         }
 
-        // --- SISTEMA DE GERAÇÃO DO PDF (BLINDAGEM JURÍDICA APLICADA) ---
+        // --- SISTEMA DE GERAÇÃO DO PDF ---
         function generatePrintView(data, member, unit, creationDateISO) {
             const printUi = document.getElementById('print-ui');
             
@@ -1252,21 +1408,19 @@
             const expDate = new Date(data.expirationDate || new Date().toISOString());
             const validStr = expDate.toLocaleDateString('pt-BR');
 
-            // 1. Correção do Cabeçalho de Auditoria
             let responsavelHtml = '';
             if (member.category === 'TE') {
                 responsavelHtml = `
-                    <h3 style="margin:0 0 4px 0; font-size: 12px; text-transform:uppercase; color: #111827;">DIREÇÃO TÉCNICA E ESPORTIVA</h3>
+                    <h3 style="margin:0 0 4px 0; font-size: 12px; text-transform:uppercase; color: #09090b;">DIREÇÃO TÉCNICA E ESPORTIVA</h3>
                     <p style="margin:2px 0; font-size: 11px;"><strong>Treinador Esportivo:</strong> ${member.name} (Lei 14.597/2023)</p>
                     <p style="margin:2px 0; font-size: 11px;"><strong>Unidade:</strong> ${unit.name} - ${member.uf}</p>
                     <br>
-                    <h3 style="margin:6px 0 4px 0; font-size: 12px; text-transform:uppercase; color: #111827;">AUDITORIA METODOLÓGICA E BIOMECÂNICA</h3>
+                    <h3 style="margin:6px 0 4px 0; font-size: 12px; text-transform:uppercase; color: #09090b;">AUDITORIA METODOLÓGICA E BIOMECÂNICA</h3>
                     <p style="margin:2px 0; font-size: 11px;"><strong>Consultoria Externa Assíncrona:</strong> Luiz André (CREF 008094-G/RN)</p>
                 `;
             } else {
-                // Se for PEF
                 responsavelHtml = `
-                    <h3 style="margin:0 0 4px 0; font-size: 12px; text-transform:uppercase; color: #111827;">DIREÇÃO TÉCNICA E RESPONSABILIDADE CLÍNICA</h3>
+                    <h3 style="margin:0 0 4px 0; font-size: 12px; text-transform:uppercase; color: #09090b;">DIREÇÃO TÉCNICA E RESPONSABILIDADE CLÍNICA</h3>
                     <p style="margin:2px 0; font-size: 11px;"><strong>Profissional de Educação Física:</strong> ${member.name}</p>
                     <p style="margin:2px 0; font-size: 11px;"><strong>CREF:</strong> ${member.cref || 'Não informado'}</p>
                     <p style="margin:2px 0; font-size: 11px;"><strong>Unidade:</strong> ${unit.name} - ${member.uf}</p>
@@ -1275,15 +1429,15 @@
 
             let html = `
                 <div class="header-banner">
-                    <h1 style="color:#eab308; margin:0; font-style: italic; font-size: 24px; letter-spacing:-1px;">Dolphin Trainer</h1>
+                    <h1 style="color:#facc15; margin:0; font-style: italic; font-size: 24px; letter-spacing:-1px;">Dolphin Trainer</h1>
                 </div>
                 
                 <div class="print-header-grid">
                     <div class="print-col-left">
-                        <h3 style="margin:0 0 5px 0; font-size: 12px; text-transform:uppercase; color: #111827;">DADOS DO ASSOCIADO</h3>
+                        <h3 style="margin:0 0 5px 0; font-size: 12px; text-transform:uppercase; color: #09090b;">DADOS DO ASSOCIADO</h3>
                         <p style="margin:2px 0; font-size: 11px;"><strong>Nome:</strong> ${data.clientName.replace(' (Cópia)', '')}</p>
                         
-                        <h3 style="margin:12px 0 5px 0; font-size: 12px; text-transform:uppercase; color: #111827;">PROGRAMA DE TREINAMENTO PERSONALIZADO</h3>
+                        <h3 style="margin:12px 0 5px 0; font-size: 12px; text-transform:uppercase; color: #09090b;">PROGRAMA DE TREINAMENTO PERSONALIZADO</h3>
                         <p style="margin:2px 0; font-size: 11px;"><strong>Idade:</strong> ${data.clientAge || '-'} | <strong>Peso:</strong> ${data.clientWeight || '-'}kg | <strong>Altura:</strong> ${data.clientHeight || '-'}m</p>
                         <p style="margin:2px 0; font-size: 11px;"><strong>Nível:</strong> ${data.level} | <strong>Frequência:</strong> ${data.frequency}</p>
                         <p style="margin:12px 0 0 0; font-size: 11px;"><strong>Data de Emissão:</strong> ${dateStr} &nbsp;&nbsp;&nbsp; <strong>Vencimento da Ficha:</strong> ${validStr} (${data.validityDays} dias)</p>
@@ -1297,28 +1451,24 @@
             const objText = TEXTS_OBJ[data.objective] || '';
             let healthTexts = '';
             
-            // 2. Correção da Tradução das Comorbidades
             (data.healthStatuses || []).forEach(hs => {
                 if(member.category === 'PEF' && TEXTS_HEALTH_PEF[hs]) {
-                    // Mantém nome da doença para PEF
                     healthTexts += `<li style="margin-bottom:2px;"><strong>✔ ${hs.replace(/[^\w\s\u00C0-\u00FF]/gi, '').trim()}:</strong> ${TEXTS_HEALTH_PEF[hs]}</li>`;
                 } else if (member.category === 'TE' && TEXTS_HEALTH_TE[hs]) {
-                    // Mascara o nome da doença para TE, foca apenas na Biomecânica
                     healthTexts += `<li style="margin-bottom:2px;"><strong>✔ Status Estrutural (Dolphin Trainer):</strong> ${TEXTS_HEALTH_TE[hs]}</li>`;
                 }
             });
 
-            // 3. Correção do Aviso Padrão
             let avisoPadraoHtml = '';
             if (member.category === 'TE') {
                 avisoPadraoHtml = `
-                    <div style="margin-top: 10px; font-size: 11px; color: #111827;">
+                    <div style="margin-top: 10px; font-size: 11px; color: #09090b;">
                         <strong>AVISO DE AUDITORIA (SISTEMA DOLPHIN TRAINER):</strong> A inteligência algorítmica e as matrizes de treinamento geradas por este sistema são submetidas à auditoria técnica assíncrona por Consultoria Externa (Luiz André - CREF 008094-G/RN), atestando exclusivamente a segurança biomecânica dos padrões de movimento. Este documento não constitui diagnóstico clínico, prescrição médica ou avaliação de saúde. A instrução prática no espaço físico foca estritamente no Desporto de Rendimento (Fisiculturismo e Musculação de Alto Rendimento), sem caráter de condicionamento físico generalista.
                     </div>
                 `;
             } else {
                 avisoPadraoHtml = `
-                    <div style="margin-top: 10px; font-size: 11px; color: #111827;">
+                    <div style="margin-top: 10px; font-size: 11px; color: #09090b;">
                         <strong>AVISO PADRÃO:</strong> As recomendações do Estado de Saúde de Cada Associado são definidas pelo Profissional de Educação Física presencial.
                     </div>
                 `;
@@ -1337,7 +1487,7 @@
                 
                 html += `
                     <div class="avoid-break" style="margin-top: 15px;">
-                        <h3 style="color: #111827; padding: 0; margin: 0 0 5px 0; font-size:14px; -webkit-print-color-adjust: exact;">${tab.name}</h3>
+                        <h3 style="color: #09090b; padding: 0; margin: 0 0 5px 0; font-size:14px; -webkit-print-color-adjust: exact;">${tab.name}</h3>
                         <table style="margin-top:0;">
                             <thead>
                                 <tr>
